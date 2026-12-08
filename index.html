@@ -1,0 +1,1341 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>THM | Informe técnico de falla</title>
+<style>
+:root{--navy:#003b70;--red:#d50924;--ink:#1a2b3c;--muted:#5c6e80;--border:#d8e1e9;--bg:#eef2f6}*{box-sizing:border-box}body{margin:0;font:14px/1.45 Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid #c9d5e0;border-radius:7px;background:#fff;color:var(--navy);font-weight:bold;padding:10px 14px}button:hover{background:#e8f0f7}button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}button.red{background:var(--red);color:#fff;border-color:var(--red)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #79b7eb;outline-offset:2px}header{background:white;border-top:5px solid var(--red);border-bottom:1px solid var(--border)}.head{max-width:1260px;margin:auto;padding:20px 26px;display:flex;align-items:center;gap:25px}.head img{width:130px;height:auto}.head h1{font-size:24px;margin:0;color:var(--navy);letter-spacing:-.5px}.head p{margin:3px 0;color:var(--muted)}.rev{margin-left:auto;color:var(--navy);font-size:12px;white-space:nowrap}.shell{max-width:1260px;margin:auto;padding:22px 26px 40px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.status{min-height:22px;color:var(--navy);font-weight:bold;margin:4px 0 15px}.status.error{color:#b00020}.tabbar{display:flex;gap:6px;margin:14px 0}.tabbar button[aria-selected=true]{background:var(--navy);color:white}.section{background:white;border:1px solid var(--border);border-radius:9px;margin:0 0 16px;overflow:hidden;box-shadow:0 2px 4px #18314b0a}.section h2{background:var(--navy);color:#fff;font-size:15px;letter-spacing:.4px;padding:11px 18px;margin:0;display:flex;gap:10px;align-items:center}.section h2 span{color:#cfe5fa;font-size:12px}.inside{padding:18px}.fields{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 16px}.field{grid-column:span 3;min-width:0}.field.half{grid-column:span 6}.field.wide{grid-column:span 12}.field.third{grid-column:span 4}label,.field-label{display:block;font-size:12px;font-weight:700;color:#30465b;margin-bottom:5px}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}input,select,textarea{width:100%;border:1px solid #bfcddd;border-radius:6px;background:#fff;color:var(--ink);padding:9px 10px;min-width:0}input[readonly]{background:#edf3f8;color:#244d72}textarea{min-height:95px;resize:vertical}.choices{display:flex;flex-wrap:wrap;gap:7px}.choices button{flex:1;min-width:64px;padding:9px 8px}.choices button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white;box-shadow:0 0 0 2px #a2c0dd}.crit button[data-value=BAJA]{background:#cce9fa;border-color:#82c4e8;color:#084a70}.crit button[data-value=MEDIA]{background:#ffe3bf;border-color:#e8a450;color:#8a4500}.crit button[data-value=ALTA]{background:#fbe0e4;border-color:#e197a2;color:#a71529}.crit button[aria-pressed=true][data-value=BAJA]{background:#1689c4;color:white;box-shadow:0 0 0 2px #a6d9f5}.crit button[aria-pressed=true][data-value=MEDIA]{background:#d46a0b;color:white;box-shadow:0 0 0 2px #ffce97}.crit button[aria-pressed=true][data-value=ALTA]{background:#c8102e;color:white;box-shadow:0 0 0 2px #f3a7b3}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{background:#e5edf5;text-align:left;color:var(--navy);font-weight:700}th,td{padding:9px;border-bottom:1px solid var(--border);vertical-align:top}td input,td select{min-width:90px}.mat-desc{min-width:180px}.narrow{width:80px}.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.photo{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#f7f9fc;padding:10px}.photo img{display:block;width:100%;height:165px;object-fit:contain;background:white;border-radius:4px}.photo textarea{min-height:65px;margin:8px 0}.photo button{padding:6px 10px}.drop{border:2px dashed #a5b9ca;background:#f7faff;border-radius:8px;padding:18px;text-align:center;margin-bottom:14px}.drop input{max-width:390px;background:white}.subhead{font-weight:bold;color:var(--navy);margin:0 0 12px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.small{font-size:12px}.hidden,[hidden]{display:none!important}.pill{display:inline-block;padding:4px 9px;border-radius:4px;font-weight:bold;white-space:nowrap}.pill.BAJA{background:#cce9fa;color:#084a70}.pill.MEDIA{background:#ffe3bf;color:#8a4500}.pill.ALTA{background:#fbe0e4;color:#a71529}.footnote{color:var(--muted);font-size:12px;margin:14px 0}.rowactions{display:flex;gap:5px}.rowactions button{padding:6px 9px}.empty{color:var(--muted);padding:22px;text-align:center}.print-area{display:none}.guide{background:#f9fbfd;border:1px solid var(--border);padding:14px 17px;border-radius:8px;color:#3e5368}.guide strong{color:var(--navy)}@media(max-width:780px){.head{padding:15px}.head img{width:95px}.head h1{font-size:18px}.rev{display:none}.shell{padding:15px}.field,.field.third{grid-column:span 6}.field.half{grid-column:span 12}.inside{padding:13px}.toolbar button{font-size:12px;padding:9px}.head{gap:12px}}@media(max-width:450px){.field,.field.third{grid-column:span 12}}
+</style><style id="reportStyles">
+.report{font:12px/1.4 Arial,sans-serif;color:#1a2b3c;background:#fff;max-width:1000px;margin:auto;padding:22px}.rhead{display:flex;gap:20px;align-items:center;border-top:5px solid #d50924;border-bottom:2px solid #003b70;padding:12px 0;margin-bottom:14px}.rhead img{width:115px;height:auto}.rhead h1{font-size:21px;color:#003b70;margin:0}.rhead p{margin:2px 0;color:#526477}.rmeta{margin-left:auto;text-align:right;font-size:11px}.rsection{margin:12px 0}.rsection h2{background:#003b70;color:#fff;padding:7px 10px;font-size:13px;margin:0 0 7px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d3dde6;border-left:1px solid #d3dde6}.rfield{border-right:1px solid #d3dde6;border-bottom:1px solid #d3dde6;padding:7px;overflow-wrap:anywhere}.rfield b{display:block;font-size:10px;color:#526477;margin-bottom:2px}.rtext{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:8px 10px;border:1px solid #d3dde6;min-height:30px}.rsub{font-size:11px;color:#003b70;margin:10px 0 4px;font-weight:bold}.rtable{width:100%;border-collapse:collapse;font-size:11px}.rtable th,.rtable td{border:1px solid #d3dde6;padding:6px;text-align:left;overflow-wrap:anywhere}.rtable th{background:#e5edf5;print-color-adjust:exact;-webkit-print-color-adjust:exact}.rphotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.rphoto{border:1px solid #d3dde6;padding:8px;break-inside:avoid;margin:0}.rphoto img{width:100%;height:190px;object-fit:contain;display:block}.rphoto figcaption{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:5px}.rfoot{border-top:1px solid #d3dde6;margin-top:20px;padding-top:8px;font-size:10px;color:#526477}.rcrit{padding:3px 6px;font-weight:bold;print-color-adjust:exact;-webkit-print-color-adjust:exact}.rcrit.BAJA{background:#cce9fa;color:#084a70}.rcrit.MEDIA{background:#ffe3bf;color:#8a4500}.rcrit.ALTA{background:#fbe0e4;color:#a71529}@page{size:A4;margin:12mm}@media print{body{background:white!important;margin:0!important}.app,.no-print{display:none!important}.print-area{display:block!important}.report{max-width:none;padding:0;font-size:10.5px}.rsection h2,.rsub{break-after:avoid}.rfield,.rphoto,tr{break-inside:avoid}.rphotos{gap:8px}.rphoto img{height:155px}.rhead{break-inside:avoid}.rtable thead{display:table-header-group}}
+</style></head><body><div class="app"><header><div class="head"><img src="data:image/jpeg;base64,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" alt="THM Grupo EMIN"><div><h1>Informe técnico de falla</h1><p>Maquinarias THM S.A. · Oficina Técnica y Monitoreo de Condiciones</p></div></div></header>
+<main class="shell"><div class="toolbar"><button id="new" type="button">＋ Nuevo informe</button><button id="save" class="primary" type="button">Guardar en historial</button><button id="download" type="button">Descargar informe HTML</button><button id="pdf" class="red" type="button">Imprimir / Guardar PDF</button><button id="backup" type="button">Descargar respaldo editable</button><button id="import" type="button">Abrir respaldo</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div id="status" class="status" role="status" aria-live="polite"></div><nav class="tabbar" aria-label="Vistas"><button id="tabForm" aria-selected="true" type="button">Ficha de informe</button><button id="tabHistory" aria-selected="false" type="button">Historial y filtros <span id="count"></span></button></nav>
+<div id="formView"><div class="section"><h2><span>01</span> IDENTIFICACIÓN DEL ACTIVO Y DEL INFORME</h2><div class="inside"><div class="topline"><span class="subhead">Base de datos: BD.xlsx · 450 activos</span><span class="small" id="assetMsg">Selecciona el ID ACTIVO para completar los datos.</span></div><div class="fields">
+<div class="field third"><label for="folio">Correlativo del informe</label><input id="folio" placeholder="IF-2026-0001"></div><div class="field third"><label for="activo">ID ACTIVO</label><input id="activo" list="activos" placeholder="Buscar o seleccionar ID…" autocomplete="off"><datalist id="activos"></datalist></div><div class="field third"><label for="tipo">Tipo de equipo</label><input id="tipo" readonly></div>
+<div class="field third"><label for="marca">Marca</label><input id="marca" readonly></div><div class="field third"><label for="modelo">Modelo</label><input id="modelo" readonly></div><div class="field third"><label for="serie">Serie / chasis</label><input id="serie" readonly></div>
+<div class="field third"><label for="proveedor">Proveedor</label><input id="proveedor" readonly></div><div class="field third"><label for="ppu">PPU</label><input id="ppu" readonly></div><div class="field third"><label for="interno">Número interno faena</label><input id="interno" readonly><p class="hint" id="internalHint">Selecciona el contrato.</p></div>
+<div class="field third"><label for="contrato">Contrato</label><select id="contrato"><option value="">Seleccionar…</option><option>163</option><option>164</option><option>165</option><option>RENTAL</option><option value="OTRO">OTRO CONTRATO</option></select></div><div class="field third"><label for="faena">Faena / nombre o N° de otro contrato</label><input id="faena" placeholder="Nombre de faena / contrato"></div><div class="field third"><label for="cc">CC · Centro de costo</label><input id="cc"></div>
+<div class="field third"><label for="horometro">Horómetro (h)</label><input id="horometro" type="number" min="0" step="any" inputmode="decimal" placeholder="Ej. 8500,5"></div><div class="field third"><label for="kilometraje">Kilometraje (km)</label><input id="kilometraje" type="number" min="0" step="any" inputmode="decimal" placeholder="Si corresponde"></div><div class="field third"><label for="muestrasAceite">Muestras de aceite</label><select id="muestrasAceite"><option value="">Seleccionar…</option><option value="SI">SÍ · corresponde</option><option value="NO">NO · sin muestra</option><option value="NA">NO APLICA</option></select></div><div class="field wide" id="sampleBlock" hidden><div class="topline"><strong class="subhead">Registro de muestras de aceite</strong><button type="button" id="addSample">＋ Agregar muestra</button></div><div class="table-scroll"><table><thead><tr><th>Compartimento</th><th>N° de muestra</th><th>Fecha de toma</th><th>Horómetro aceite (h)</th><th>Resultado / observación</th><th></th></tr></thead><tbody id="sampleRows"></tbody></table></div><p class="hint">Selecciona el compartimento de cada muestra. El horómetro del aceite es opcional.</p></div><div class="field"><label for="fechaInforme">Fecha de informe</label><input type="date" id="fechaInforme"></div><div class="field"><label for="fechaFalla">Fecha de falla</label><input type="date" id="fechaFalla"></div><div class="field"><label for="elaborado">Elaborado por</label><input id="elaborado"></div><div class="field"><label for="responsable">Responsable</label><input id="responsable"></div>
+<div class="field half"><span class="field-label" id="motivoLabel">Motivo de informe</span><div class="choices" id="motivo" role="group" aria-labelledby="motivoLabel"><button type="button" data-value="MC" title="Mantención correctiva" aria-pressed="false">MC</button><button type="button" data-value="MP" title="Mantención preventiva" aria-pressed="false">MP</button><button type="button" data-value="MPD" title="Mantención predictiva" aria-pressed="false">MPD</button><button type="button" data-value="PA" title="Plan de acción" aria-pressed="false">PA</button></div><p class="hint" id="motivoText">MC: correctiva · MP: preventiva · MPD: predictiva · PA: plan de acción</p></div>
+<div class="field half"><span class="field-label" id="critLabel">Criticidad</span><div class="choices crit" id="criticidad" role="group" aria-labelledby="critLabel"><button type="button" data-value="BAJA" aria-pressed="false">BAJA</button><button type="button" data-value="MEDIA" aria-pressed="false">MEDIA</button><button type="button" data-value="ALTA" aria-pressed="false">ALTA</button></div></div>
+<div class="field half"><label for="estadoEquipo">Estado del equipo</label><select id="estadoEquipo"><option value="">Seleccionar…</option><option>OPERATIVO</option><option>OPERATIVO CON RESTRICCIÓN</option><option>DETENIDO</option><option>EN REPARACIÓN</option><option>FUERA DE SERVICIO</option></select></div></div></div></div>
+<div class="section"><h2><span>02</span> DESCRIPCIÓN Y DIAGNÓSTICO TÉCNICO</h2><div class="inside fields"><div class="field half"><label for="titulo">Título / falla principal</label><input id="titulo" placeholder="Ej. Pérdida de presión hidráulica"></div><div class="field half"><label for="sistema">Sistema afectado</label><select id="sistema"><option value="">Seleccionar…</option><option>MT · Motor</option><option>HID · Hidráulico</option><option>TR · Transmisión</option><option>ELE · Eléctrico / electrónico</option><option>REF · Refrigeración</option><option>COM · Combustible</option><option>ROD · Tren de rodado</option><option>MF · Mandos finales</option><option>EST · Estructura</option><option>FRE · Frenos</option><option>DIR · Dirección</option><option>OTR · Otro</option></select></div><div class="field wide"><label for="descripcion">Descripción detallada de la falla y contexto de detección</label><textarea id="descripcion" placeholder="Síntomas, condiciones de operación, momento de detección, antecedentes relevantes…"></textarea></div><div class="field wide"><label for="diagnostico">Diagnóstico, pruebas y mediciones</label><textarea id="diagnostico" placeholder="Códigos de falla, mediciones, valores nominales, inspecciones, referencias técnicas…"></textarea></div><div class="field wide"><label for="causa">Análisis de causa probable o confirmada</label><textarea id="causa" placeholder="Distinguir hipótesis de causa verificada y evidencia disponible."></textarea></div><div class="field wide"><label for="acciones">Acciones ejecutadas / medidas inmediatas</label><textarea id="acciones"></textarea></div><div class="field wide"><label for="recomendaciones">Recomendaciones y plan de acción</label><textarea id="recomendaciones"></textarea></div></div></div>
+<div class="section"><h2><span>03</span> GESTIÓN DE OT, BL Y PM</h2><div class="inside fields"><div class="field third"><label for="ot">OT · Orden de trabajo N°</label><input id="ot" placeholder="Correlativo OT"></div><div class="field third"><label for="bl">BL · Backlog N°</label><input id="bl" placeholder="Correlativo BL"></div><div class="field third"><label for="pm">PM · Pedido de material N°</label><input id="pm" placeholder="Correlativo PM"></div><div class="field third"><label for="gestion">Estado de gestión</label><select id="gestion"><option value="">Seleccionar…</option><option>ABIERTO</option><option>EN PROCESO</option><option>ESPERA REPUESTOS</option><option>CERRADO</option></select></div><div class="field third"><label for="compromiso">Fecha de compromiso</label><input type="date" id="compromiso"></div><div class="field third"><label for="cierre">Fecha de cierre</label><input type="date" id="cierre"></div><div class="field wide"><label for="observaciones">Observaciones de gestión / cierre técnico</label><textarea id="observaciones"></textarea></div></div></div>
+<div class="section"><h2><span>04</span> SOLICITUD DE MATERIALES, REPUESTOS Y SERVICIOS</h2><div class="inside"><div class="table-scroll"><table><thead><tr><th>N° parte</th><th>Descripción / servicio</th><th>Cant.</th><th>Unidad</th><th>PM asociado</th><th>Estado</th><th></th></tr></thead><tbody id="materials"></tbody></table></div><button type="button" id="addMaterial" style="margin-top:12px">＋ Agregar ítem</button></div></div>
+<div class="section"><h2><span>05</span> EVIDENCIA FOTOGRÁFICA</h2><div class="inside"><div class="drop"><label for="photoFile">Agregar fotografías desde el equipo o celular</label><input type="file" id="photoFile" accept="image/*" multiple><p class="hint">Puedes seleccionar varias fotografías, agregar una descripción a cada una y eliminarlas individualmente. Se optimizan para el informe.</p></div><div id="photos" class="photos"></div></div></div>
+<div class="guide"><strong>Uso en terreno:</strong> selecciona un activo, completa la ficha, guarda en el historial o descarga el respaldo editable. Para generar el documento final, pulsa «Descargar informe HTML» o «Imprimir / Guardar PDF» y selecciona Guardar como PDF en el navegador. El historial se conserva solo en este navegador si permite almacenamiento local; respalda los informes importantes en JSON. No requiere internet.</div></div>
+<div id="historyView" hidden><div class="section"><h2><span>06</span> HISTORIAL DE INFORMES</h2><div class="inside"><div class="fields" style="margin-bottom:16px"><div class="field half"><label for="searchHistory">Buscar por activo, folio, faena, OT, BL o PM</label><input id="searchHistory" type="search" placeholder="Buscar…"></div><div class="field"><label for="filterMotivo">Motivo</label><select id="filterMotivo"><option value="">Todos</option><option>MC</option><option>MP</option><option>MPD</option><option>PA</option></select></div><div class="field"><label for="filterCrit">Criticidad</label><select id="filterCrit"><option value="">Todas</option><option>BAJA</option><option>MEDIA</option><option>ALTA</option></select></div><div class="field"><label for="filterEstado">Estado gestión</label><select id="filterEstado"><option value="">Todos</option><option>ABIERTO</option><option>EN PROCESO</option><option>ESPERA REPUESTOS</option><option>CERRADO</option></select></div><div class="field"><label for="filterEquipo">Estado equipo</label><select id="filterEquipo"><option value="">Todos</option><option>OPERATIVO</option><option>OPERATIVO CON RESTRICCIÓN</option><option>DETENIDO</option><option>EN REPARACIÓN</option><option>FUERA DE SERVICIO</option></select></div><div class="field half" style="align-self:end"><button id="csv" type="button">Descargar registro CSV (filtrado)</button></div></div><div class="table-scroll"><table><thead><tr><th>Informe</th><th>Fecha</th><th>Activo</th><th>Faena</th><th>Motivo</th><th>Criticidad</th><th>Gestión</th><th>Acción</th></tr></thead><tbody id="historyRows"></tbody></table></div><p id="historyNote" class="hint"></p></div></div></div>
+<div class="section" id="qrSection"><h2><span>07</span> ACCESO RÁPIDO MEDIANTE QR</h2><div class="inside"><p class="hint" style="margin-top:0">Publica este HTML en un servidor web autorizado de THM. Introduce la URL HTTPS directa de la aplicación para generar un QR que puedas compartir o imprimir. No se publica ni se envía la base de datos desde este generador.</p><div class="fields" style="margin-top:12px"><div class="field wide"><label for="qrUrl">URL web de la aplicación</label><input type="url" id="qrUrl" placeholder="https://…/THM_Informe_Falla_Rev4.html"></div></div><div class="toolbar" style="margin-top:12px"><button type="button" id="makeQR" class="primary">Generar QR de acceso</button><button type="button" id="downloadQR" disabled>Descargar QR (PNG)</button></div><p id="qrStatus" class="hint" role="status"></p><div id="qrOutput" hidden style="display:flex;flex-wrap:wrap;gap:18px;align-items:center"><canvas id="qrCanvas" style="max-width:100%;width:240px;height:auto;image-rendering:pixelated;border:1px solid #d8e1e9" aria-label="Código QR para abrir el sistema"></canvas><div style="max-width:100%;overflow-wrap:anywhere"><strong>Escanea para abrir el sistema THM</strong><p><a id="qrLink" target="_blank" rel="noopener noreferrer"></a></p><p class="hint">Verifica que el enlace abra la aplicación desde otro dispositivo. Los permisos del servidor siguen aplicando.</p></div></div></div></div><p class="footnote">Maquinarias THM S.A.. Base incorporada desde BD.xlsx. No conectado a ERP ni a plataformas de gestión.</p></main></div><div class="print-area" id="printArea"></div>
+<script>const THM_QR=(()=>{const modules={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function require(name){if(cache[name])return cache[name].exports;const m={exports:{}};cache[name]=m;modules[name](m,m.exports,require);return m.exports}return {QRCode:require('./index'),level:require('./QRErrorCorrectLevel')}})();</script>
+<script>
+'use strict';
+const DB=[{"activo": "ABUL 01", "ppu": "LJTP-22", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "TXY06044", "proveedor": "SERGEDEL"}, {"activo": "ABUL 02", "ppu": "LBDW-37", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "CATOODSTCMBSOO32S", "proveedor": "SERGEDEL"}, {"activo": "ABUL 03", "ppu": "RYBY-57", "tipo": "BULLDOZER", "modelo": "D65EX16", "marca": "KOMATSU", "serie": "", "proveedor": "SERGEDEL"}, {"activo": "ABUL 04", "ppu": "TYYL-95", "tipo": "BULLDOZER", "modelo": "850J", "marca": "JOHN DEERE", "serie": "1bz850jacpd001020", "proveedor": "SERGEDEL"}, {"activo": "ABUL 05", "ppu": "TPWX-19", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "CAT000D8PAW80092", "proveedor": "FINNING"}, {"activo": "ABUL 06", "ppu": "SJPB-62", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "CAT00D8THMB800905", "proveedor": "FINNING"}, {"activo": "ABUL 07", "ppu": "VPGX-51", "tipo": "BULLDOZER", "modelo": "D375A-8R", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "ABUL 08", "ppu": "LLXK-88", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "", "proveedor": "FINNING"}, {"activo": "ABUL 09", "ppu": "PFYB-56", "tipo": "BULLDOZER", "modelo": "D8T", "marca": "CATERPILLAR", "serie": "MB800457", "proveedor": "FINNING"}, {"activo": "ABUL 10", "ppu": "SHHS-55", "tipo": "BULLDOZER", "modelo": "D375A 8R", "marca": "KOMATSU", "serie": "91011", "proveedor": "KOMATSU FINANCE"}, {"activo": "ABUL 11", "ppu": "FFFZ-34", "tipo": "Bulldozer", "modelo": "D10T", "marca": "Caterpillar", "serie": "RJG04160", "proveedor": "FINNING"}, {"activo": "ABUL 12", "ppu": "LZZD-74", "tipo": "BULLDOZER", "modelo": "D155AX", "marca": "KOMATSU", "serie": "82537", "proveedor": "BESALCO"}, {"activo": "ABUL 13", "ppu": "VWDW-81", "tipo": "BULLDOZER", "modelo": "D65EX-8EO", "marca": "KOMATSU", "serie": "98107", "proveedor": "BESALCO"}, {"activo": "ABUL 14", "ppu": "TGPC-26", "tipo": "BULLDOZER", "modelo": "D155AX", "marca": "KOMATSU", "serie": "544618", "proveedor": "BESALCO"}, {"activo": "ABUL 15", "ppu": "LZZD-73", "tipo": "BULLDOZER", "modelo": "D155AX", "marca": "KOMATSU", "serie": "544533", "proveedor": "BESALCO"}, {"activo": "ABUL 16", "ppu": "VSRC-98", "tipo": "BULLDOZER", "modelo": "D155AX", "marca": "KOMATSU", "serie": "842548", "proveedor": "BESALCO"}, {"activo": "ABUL 17", "ppu": "TJGG-19", "tipo": "BULLDOZER", "modelo": "D65EX-16", "marca": "KOMATSU", "serie": "84542", "proveedor": "BESALCO"}, {"activo": "ABUL 18", "ppu": "VZKB-90", "tipo": "BULLDOZER", "modelo": "PR776", "marca": "LIEBHERR", "serie": "VAUZ1860AZT034032", "proveedor": "TREK RENTAL"}, {"activo": "ABUL 19", "ppu": "LXWV-36", "tipo": "BULLDOZER", "modelo": "D-65EX-16", "marca": "KOMATSU", "serie": "KMT0D114KNA084199", "proveedor": "BESALCO"}, {"activo": "ABUL 20", "ppu": "VYSP-60", "tipo": "BULLDOZER", "modelo": "D-65EX-18EO", "marca": "KOMATSU", "serie": "KMT0D127KSA098107", "proveedor": "BESALCO"}, {"activo": "ABUL 21", "ppu": "TFLB-89", "tipo": "BULLDOZER", "modelo": "D-65EX-16", "marca": "KOMATSU", "serie": "KMT0D114EPA084510", "proveedor": "BESALCO"}, {"activo": "ABUL 22", "ppu": "TFLB-90", "tipo": "BULLDOZER", "modelo": "D-65EX-16", "marca": "KOMATSU", "serie": "KMT0D114HPA084540", "proveedor": "BESALCO"}, {"activo": "ABUL 23", "ppu": "VDPC-83", "tipo": "BULLDOZER", "modelo": "D-65EX-18E0", "marca": "KOMATSU", "serie": "KMT0D127LRA096794", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "ACA 01", "ppu": "THFL-95", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4052629", "proveedor": "BESALCO"}, {"activo": "ACA 02", "ppu": "THFL-93", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4025832", "proveedor": "BESALCO"}, {"activo": "ACA 03", "ppu": "THFL-92", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4052671", "proveedor": "BESALCO"}, {"activo": "ACA 04", "ppu": "TGGF-67", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4056116", "proveedor": "BESALCO"}, {"activo": "ACA 05", "ppu": "TGGF-68", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4056179", "proveedor": "BESALCO"}, {"activo": "ACA 06", "ppu": "TGGF-69", "tipo": "Camión Aljibe", "modelo": "P450 XT", "marca": "SCANIA", "serie": "9BSP8X400P4056190", "proveedor": "BESALCO"}, {"activo": "ACA 07", "ppu": "TPWY-84", "tipo": "Camión Aljibe", "modelo": "FMX 500", "marca": "VOLVO", "serie": "93KXG30G3SE604303", "proveedor": "BESALCO"}, {"activo": "ACA 08", "ppu": "TPWY-82", "tipo": "Camión Aljibe", "modelo": "FMX 500", "marca": "VOLVO", "serie": "93KXG30G1SE604622", "proveedor": "BESALCO"}, {"activo": "ACA 09", "ppu": "TTPD-14", "tipo": "Camión Aljibe", "modelo": "K480", "marca": "RENAULT", "serie": "VF631S358RD001893", "proveedor": "SERGEDEL"}, {"activo": "ACA 10", "ppu": "TYLV-36", "tipo": "Camión Aljibe", "modelo": "FMX 500", "marca": "VOLVO", "serie": "EE 612805", "proveedor": "BESALCO"}, {"activo": "ACA 11", "ppu": "TPXB-98", "tipo": "Camión Aljibe", "modelo": "FMX500R", "marca": "VOLVO", "serie": "93KXG30G3SE603020", "proveedor": "BESALCO"}, {"activo": "ACA 12", "ppu": "TYLV-38", "tipo": "CAmión Aljibe", "modelo": "FMX500R", "marca": "VOLVO", "serie": "93KXG30G2SE612807", "proveedor": "BESALCO"}, {"activo": "ACA 13", "ppu": "SXDG-73", "tipo": "Camión Aljibe", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "471922C0770830", "proveedor": "BESALCO"}, {"activo": "ACA 14", "ppu": "VDPB-83", "tipo": "Camión Aljibe", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30GXSB49818", "proveedor": "SOINSA"}, {"activo": "ACA 15", "ppu": "VPGK-49", "tipo": "Camión Aljibe", "modelo": "AROCS 3342K", "marca": "MERCEDES BENZ", "serie": "W1T964216T0837138", "proveedor": "TREK RENTAL"}, {"activo": "ACA 16", "ppu": "TKXJ-12", "tipo": "Camión Aljibe", "modelo": "FMX", "marca": "VOLVO", "serie": "", "proveedor": "SOINSA"}, {"activo": "ACA 17", "ppu": "TTLY-10", "tipo": "Camión Aljibe", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G4SE603727", "proveedor": "SOINSA"}, {"activo": "ACA 18", "ppu": "VRYL-31", "tipo": "Camión Aljibe", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0836451", "proveedor": "SOINSA"}, {"activo": "ACB 02", "ppu": "PTXK-81", "tipo": "CAMA BAJA", "modelo": "PT18 0042", "marca": "TREMAC", "serie": "2514321", "proveedor": "TREK RENTAL"}, {"activo": "ACB 03", "ppu": "PXGF-14", "tipo": "CAMA BAJA", "modelo": "SRCTPD0470", "marca": "M&G", "serie": "242432", "proveedor": "ANTO SERVICIOS"}, {"activo": "ACB 04", "ppu": "PXGS-83", "tipo": "CAMA BAJA", "modelo": "SR CAMA BAJA  50 TON", "marca": "TREMAC", "serie": "2796723", "proveedor": "SERGEDEL"}, {"activo": "ACB 05", "ppu": "KDGK-14", "tipo": "CAMA BAJA", "modelo": "SR CT PD 03 50", "marca": "RANDON", "serie": "91EC1703TTE003258", "proveedor": "SOINSA"}, {"activo": "ACC 01", "ppu": "THYD-27", "tipo": "Camión Combustible", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG10D4RE943300", "proveedor": "GO DIESEL"}, {"activo": "ACC 02", "ppu": "VBZJ-56", "tipo": "Camión Combustible", "modelo": "420", "marca": "VOLVO", "serie": "93KXG10D8TE621639", "proveedor": "GO DIESEL"}, {"activo": "ACC 03", "ppu": "VDPC-36", "tipo": "Camión Combustible", "modelo": "FMX R 460", "marca": "VOLVO", "serie": "OT2208", "proveedor": "GO DIESEL"}, {"activo": "ACC 04", "ppu": "VLTS-74", "tipo": "Camión Combustible", "modelo": "TGS33480BL", "marca": "MAN", "serie": "WMA30EZZXTP334188", "proveedor": "SOINSA"}, {"activo": "ACC 05", "ppu": "RKCP-58", "tipo": "Camión Combustible", "modelo": "AROCS 3342", "marca": "MERCEDES BENZ", "serie": "W1T964016N0535862", "proveedor": "GODIESEL RENTAL"}, {"activo": "ACC 06", "ppu": "VBYF-21", "tipo": "Camión Combustible", "modelo": "DELIVERY 11.180 4X4", "marca": "VOLKSWAGEN", "serie": "9535V6TB2RR071342", "proveedor": ""}, {"activo": "ACF 01", "ppu": "KPXW-57", "tipo": "Cargador Frontal", "modelo": "WA430-6", "marca": "KOMATSU", "serie": "66539", "proveedor": "KOMATSU"}, {"activo": "ACF 02", "ppu": "SKZD-22", "tipo": "Cargador Frontal", "modelo": "WA470 6A", "marca": "KOMATSU", "serie": "92682", "proveedor": "BESALCO"}, {"activo": "ACF 03", "ppu": "SGPX-23", "tipo": "Cargador Frontal", "modelo": "966L", "marca": "CATERPILLAR", "serie": "CAT0966LAFRS02504", "proveedor": "CAT RENTAL"}, {"activo": "ACF 04", "ppu": "SGCR-72", "tipo": "Cargador Frontal", "modelo": "L566-1616", "marca": "LIEBHERR", "serie": "VATZ1616JZ067753", "proveedor": "RAICO"}, {"activo": "ACF 05", "ppu": "PGBJ-44", "tipo": "Cargador Frontal", "modelo": "744", "marca": "JOHN DEERE", "serie": "1DW744LXJLD705129", "proveedor": "EMMIN"}, {"activo": "ACF 06", "ppu": "TBGG-43", "tipo": "Cargador Frontal", "modelo": "WA470 6A", "marca": "KOMATSU", "serie": "92814", "proveedor": "KOMATSU"}, {"activo": "ACF 07", "ppu": "TZZK-37", "tipo": "Cargador Frontal", "modelo": "WA430-6", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU CUMMINS"}, {"activo": "ACF 08", "ppu": "LPHL-80", "tipo": "Cargador Frontal", "modelo": "455 ZX", "marca": "JCB", "serie": "PUN455ZXCM2897142", "proveedor": "SOINSA"}, {"activo": "ACF 09", "ppu": "VFZF-83", "tipo": "Cargador Frontal", "modelo": "WA380-8E0", "marca": "KOMATSU", "serie": "17587", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "ACF 10", "ppu": "TRLT-47", "tipo": "Cargador Frontal", "modelo": "WA500-8E0", "marca": "KOMATSU", "serie": "91076", "proveedor": "KOMATSU CUMMINS"}, {"activo": "ACF 11", "ppu": "TGPD-14", "tipo": "Cargador Frontal", "modelo": "WA470-6", "marca": "KOMATSU", "serie": "KMTWA098CPA092832", "proveedor": "BESALCO"}, {"activo": "ACF 12", "ppu": "LPGX-83", "tipo": "Cargador Frontal", "modelo": "455 ZX", "marca": "JCB", "serie": "PUN455ZXTM2897160", "proveedor": "SOINSA"}, {"activo": "ACF 13", "ppu": "VXLK-73", "tipo": "Cargador Frontal", "modelo": "724P", "marca": "JOHN DEERE", "serie": "1DW724PAJSLX24599", "proveedor": "SOINSA"}, {"activo": "ACF 14", "ppu": "SXSV-92", "tipo": "Cargador Frontal", "modelo": "WA470 6A", "marca": "KOMATSU", "serie": "KMTWA098VPA092797", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "ACF 15", "ppu": "SXFS-41", "tipo": "Cargador Frontal", "modelo": "WA500-6", "marca": "KOMATSU", "serie": "KMTWA096LPA056786", "proveedor": "JRC RENTAL"}, {"activo": "ACF 16", "ppu": "SGCP-69", "tipo": "Cargador Frontal", "modelo": "WA600-6", "marca": "KOMATSU", "serie": "KMTWA097CND061602", "proveedor": "BESALCO"}, {"activo": "ACL 01", "ppu": "TFKR-68", "tipo": "Camión Lubricador", "modelo": "AROCS 3342 PS FULL", "marca": "MERCEDES BENZ", "serie": "W1T964016P0638604", "proveedor": "TREK RENTAL"}, {"activo": "ACL 02", "ppu": "VFBB-71", "tipo": "Camión Lubricador", "modelo": "CONQUER EV 6.0T SC", "marca": "JMC", "serie": "", "proveedor": "SK RENTAL"}, {"activo": "ACL 03", "ppu": "VFZY-74", "tipo": "Camión Lubricador", "modelo": "CONQUER EV 6.0T SC", "marca": "JMC", "serie": "", "proveedor": "SK RENTAL"}, {"activo": "ACL 04", "ppu": "VZZD-46", "tipo": "Camión Combustible", "modelo": "TGS 18.330 BB", "marca": "MAN", "serie": "WMA52EZZ3TP321124", "proveedor": "SERGEDEL"}, {"activo": "ACL 05", "ppu": "VWGY-66", "tipo": "Camión Lubricador", "modelo": "AROCS 3342", "marca": "MERCEDES BENZ", "serie": "W1T964016T0879918", "proveedor": "BEKA"}, {"activo": "ACP 01", "ppu": "RTYZ-92", "tipo": "Camion pluma", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G9PE913845", "proveedor": "LOARENTAL"}, {"activo": "ACP 02", "ppu": "TZKL-40", "tipo": "Camion pluma", "modelo": "TGS 41 440", "marca": "MAN", "serie": "WMA39EZZ5SP289309", "proveedor": "ANTO SERVICIOS"}, {"activo": "ACP 03", "ppu": "TSLY-26", "tipo": "Camion pluma", "modelo": "P450", "marca": "SCANIA", "serie": "9BSP8X400R4075693", "proveedor": ""}, {"activo": "ACP 04", "ppu": "RDPZ-75", "tipo": "Camion pluma", "modelo": "VM", "marca": "VOLVO", "serie": "93KP0S1G7NE177373", "proveedor": "RENTAL GRV"}, {"activo": "ACT 01", "ppu": "TZSB-11", "tipo": "Camión Tolva", "modelo": "FMX R 460", "marca": "VOLVO", "serie": "93KXG20D6SE609143", "proveedor": "ANTO SERVICIOS"}, {"activo": "ACT 02", "ppu": "TKXG-12", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067632", "proveedor": "SERGEDEL"}, {"activo": "ACT 03", "ppu": "TKXG-14", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067653", "proveedor": "SERGEDEL"}, {"activo": "ACT 04", "ppu": "TKXG-18", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067694", "proveedor": "SERGEDEL"}, {"activo": "ACT 05", "ppu": "TKXG-15", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067660", "proveedor": "SERGEDEL"}, {"activo": "ACT 06", "ppu": "TKXG-30", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067625", "proveedor": "SERGEDEL"}, {"activo": "ACT 07", "ppu": "TKXG-13", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067640", "proveedor": "SERGEDEL"}, {"activo": "ACT 08", "ppu": "TKXG-17", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067677", "proveedor": "SERGEDEL"}, {"activo": "ACT 09", "ppu": "TKXG-16", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067668", "proveedor": "SERGEDEL"}, {"activo": "ACT 10", "ppu": "TKXG-10", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067605", "proveedor": "SERGEDEL"}, {"activo": "ACT 11", "ppu": "TKXG-11", "tipo": "Camión Tolva", "modelo": "P450B", "marca": "SCANIA", "serie": "9BSP8X400R4067619", "proveedor": "SERGEDEL"}, {"activo": "ACT 12", "ppu": "TLWX-19", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G2SE603257", "proveedor": "SERGEDEL"}, {"activo": "ACT 13", "ppu": "TLWX-31", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G4SE602943", "proveedor": "SERGEDEL"}, {"activo": "ACT 14", "ppu": "TKXG-41", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G7SE602944", "proveedor": "SERGEDEL"}, {"activo": "ACT 15", "ppu": "TKXG-42", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G1SE603018", "proveedor": "SERGEDEL"}, {"activo": "ACT 16", "ppu": "TKXG-43", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G7SE603260", "proveedor": "SERGEDEL"}, {"activo": "ACT 17", "ppu": "TLWW-82", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G1SE602942", "proveedor": "SERGEDEL"}, {"activo": "ACT 18", "ppu": "TKXH-55", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG40G2SE949379", "proveedor": "JRC"}, {"activo": "ACT 19", "ppu": "VJWL-62", "tipo": "Camión Tolva", "modelo": "K480", "marca": "RENAULT", "serie": "VF631S350SD002168", "proveedor": "ANTO SERVICIOS"}, {"activo": "ACT 20", "ppu": "VPSR-41", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0831046", "proveedor": "BESALCO"}, {"activo": "ACT 21", "ppu": "VPSR-48", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0833991", "proveedor": "BESALCO"}, {"activo": "ACT 22", "ppu": "SLLT-47", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231P0625883", "proveedor": "BESALCO"}, {"activo": "ACT 23", "ppu": "VRKK-29", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0835184", "proveedor": "BESALCO"}, {"activo": "ACT 24", "ppu": "VRKK-25", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0831645", "proveedor": "BESALCO"}, {"activo": "ACT 25", "ppu": "VBZD-56", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30G8SB497336", "proveedor": "SOINSA"}, {"activo": "ACT 26", "ppu": "VDPC-93", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30G6SB497271", "proveedor": "SOINSA"}, {"activo": "ACT 27", "ppu": "VDPC-90", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30G5SB497469", "proveedor": "SOINSA"}, {"activo": "ACT 28", "ppu": "VDPC-84", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30G3SB496966", "proveedor": "SOINSA"}, {"activo": "ACT 29", "ppu": "VDPC-85", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG30G6SB495133", "proveedor": "SOINSA"}, {"activo": "ACT 30", "ppu": "TPXC-13", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G6SE602360", "proveedor": "BESALCO"}, {"activo": "ACT 31", "ppu": "TYLV-31", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30GXSE612521", "proveedor": "BESALCO"}, {"activo": "ACT 32", "ppu": "TYLV-32", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G8SE612809", "proveedor": "BESALCO"}, {"activo": "ACT 33", "ppu": "TPXB-99", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G5SE605296", "proveedor": "BESALCO"}, {"activo": "ACT 34", "ppu": "TPXC-14", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "", "proveedor": "BESALCO"}, {"activo": "ACT 35", "ppu": "TPWY-87", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "D138110778C5E", "proveedor": "BESALCO"}, {"activo": "ACT 36", "ppu": "VVRK-32", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": ".0339474", "proveedor": "SOINSA"}, {"activo": "ACT 37", "ppu": "TPXC-11", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KKG30G5SE602529", "proveedor": "BESALCO"}, {"activo": "ACT 38", "ppu": "VRKJ-98", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0835182", "proveedor": "BESALCO"}, {"activo": "ACT 39", "ppu": "VSLD-13", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0844326", "proveedor": "TREK RENTAL"}, {"activo": "ACT 40", "ppu": "VSRS-23", "tipo": "Camión Tolva", "modelo": "AROCS 4848K", "marca": "MERCEDES BENZ", "serie": "W1T964231T0836210", "proveedor": "TREK RENTAL"}, {"activo": "ACT 41", "ppu": "TPXC-12", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "93KXG30G28E602528", "proveedor": "BESALCO"}, {"activo": "ACT 42", "ppu": "TPXC-10", "tipo": "Camión Tolva", "modelo": "FMX500", "marca": "VOLVO", "serie": "308919", "proveedor": "BESALCO"}, {"activo": "ACT 43", "ppu": "VZRY-31", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXT40G9VE633977", "proveedor": "SERGEDEL"}, {"activo": "ACT 44", "ppu": "VZRY-32", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXT40GXVE633761", "proveedor": "SERGEDEL"}, {"activo": "ACT 45", "ppu": "VZRY-33", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXT40GXVE633760", "proveedor": "SERGEDEL"}, {"activo": "ACT 46", "ppu": "VZZD-72", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0879281", "proveedor": "SOINSA"}, {"activo": "ACT 47", "ppu": "VZZJ-32", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0883337", "proveedor": "SOINSA"}, {"activo": "ACT 48", "ppu": "VZZD-67", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0884010", "proveedor": "SOINSA"}, {"activo": "ACT 49", "ppu": "VZZL-11", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0884009", "proveedor": "SOINSA"}, {"activo": "ACT 50", "ppu": "VZZJ-23", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0881109", "proveedor": "SOINSA"}, {"activo": "ACT 51", "ppu": "VZZG-64", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0878942", "proveedor": "SOINSA"}, {"activo": "ACT 52", "ppu": "VZZF-15", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0884302", "proveedor": "SOINSA"}, {"activo": "ACT 53", "ppu": "VZZD-59", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0879282", "proveedor": "SOINSA"}, {"activo": "ACT 54", "ppu": "VZZS-43", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T", "proveedor": "SOINSA"}, {"activo": "ACT 55", "ppu": "WBSG-71", "tipo": "Camión Tolva", "modelo": "AROCS 4848", "marca": "MERCEDES BENZ", "serie": "W1T964231T0884936", "proveedor": "SOINSA"}, {"activo": "ACT 56", "ppu": "TVKV-21", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG30G5SE610945", "proveedor": "SOINSA"}, {"activo": "ACT 57", "ppu": "TKXH-53", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG40GXSE949378", "proveedor": "JRC RENTAL"}, {"activo": "ACT 58", "ppu": "TKXH-52", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG40G3SE948536", "proveedor": "JRC RENTAL"}, {"activo": "ACT 59", "ppu": "TKXH-54", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG40G0SE948540", "proveedor": "JRC RENTAL"}, {"activo": "ACT 60", "ppu": "TKXH-51", "tipo": "Camión Tolva", "modelo": "FMX", "marca": "VOLVO", "serie": "93KXG40G4SE948213", "proveedor": "JRC RENTAL"}, {"activo": "ACT 61", "ppu": "TPWX-75", "tipo": "Camión Tolva", "modelo": "P 450XT", "marca": "SCANIA", "serie": "", "proveedor": "JRC RENTAL"}, {"activo": "AEXC 01", "ppu": "RFVY-36", "tipo": "Excavadora", "modelo": "200G", "marca": "JOHN DEERE", "serie": "", "proveedor": "SALFA RENT"}, {"activo": "AEXC 02", "ppu": "TKJY-36", "tipo": "Excavadora", "modelo": "210 G", "marca": "JOHN DEERE", "serie": "1F9210GXKPD523448", "proveedor": "SERGEDEL"}, {"activo": "AEXC 03", "ppu": "SCBB-71", "tipo": "Excavadora", "modelo": "210G LC", "marca": "JOHN DEERE", "serie": "1F9210GXLMD522402", "proveedor": "SERGEDEL"}, {"activo": "AEXC 04", "ppu": "", "tipo": "Excavadora", "modelo": "320", "marca": "CATERPILLAR", "serie": "CAT00320VDKJ40515", "proveedor": "BESALCO"}, {"activo": "AEXC 05", "ppu": "", "tipo": "Excavadora", "modelo": "HX300", "marca": "HYUNDAI", "serie": "", "proveedor": "SERGEDEL"}, {"activo": "AEXC 06", "ppu": "TZTZ-51", "tipo": "Excavadora", "modelo": "HX21AL", "marca": "HYUNDAI", "serie": "HHKHK614EE000106", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 07", "ppu": "SVCY-53", "tipo": "Excavadora", "modelo": "EC210D", "marca": "VOLVO", "serie": "VCEC210DA0024070", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 08", "ppu": "RCJF-64", "tipo": "Excavadora", "modelo": "ROBEX 220LC 9S", "marca": "HYUNDAI", "serie": "HBRR220CKE0007068", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 09", "ppu": "TDRL-70", "tipo": "Excavadora", "modelo": "PC450lC 8", "marca": "KOMATSU", "serie": "582810", "proveedor": "JRC"}, {"activo": "AEXC 10", "ppu": "TVJB-77", "tipo": "Excavadora", "modelo": "PC300LC 8", "marca": "KOMATSU", "serie": "65218", "proveedor": "BESALCO"}, {"activo": "AEXC 11", "ppu": "TLDB-86", "tipo": "Excavadora", "modelo": "PC210LC-10M0", "marca": "KOMATSU", "serie": "601916", "proveedor": "BESALCO"}, {"activo": "AEXC 12", "ppu": "SRGV-12", "tipo": "Excavadora", "modelo": "PC500", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU CUMMINS"}, {"activo": "AEXC 13", "ppu": "RXZT-68", "tipo": "Excavadora", "modelo": "220 LC", "marca": "HYUNDAI", "serie": "HBRR220CJE0007655", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 14", "ppu": "RFGB-86", "tipo": "Excavadora", "modelo": "PC210LC-10M0", "marca": "KOMATSU", "serie": "26743509", "proveedor": "BESALCO"}, {"activo": "AEXC 15", "ppu": "THYF-62", "tipo": "Excavadora", "modelo": "PC210LC-10M0", "marca": "KOMATSU", "serie": "KMTPC282EPC601935", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "AEXC 16", "ppu": "SPRG-18", "tipo": "Excavadora", "modelo": "320", "marca": "CATERPILLAR", "serie": "CAT00320HDKJ40518", "proveedor": "FINNING"}, {"activo": "AEXC 17", "ppu": "VBZH-40", "tipo": "Excavadora", "modelo": "PC210LC 11E0", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU CUMMINS"}, {"activo": "AEXC 18", "ppu": "SFXZ-83", "tipo": "Excavadora", "modelo": "210G", "marca": "JOHN DEERE", "serie": "1F9210GXOND522459", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 19", "ppu": "VGHX-76", "tipo": "Excavadora", "modelo": "210G", "marca": "JOHN DEERE", "serie": "", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 20", "ppu": "TBGL-41", "tipo": "Excavadora", "modelo": "350", "marca": "CATERPILLAR", "serie": "CAT00350VTYS10084", "proveedor": "FINNING"}, {"activo": "AEXC 21", "ppu": "VPSC-33", "tipo": "Excavadora", "modelo": "HX210AL", "marca": "HYUNDAI", "serie": "HHKHHK614HE0001131", "proveedor": "SOINSA"}, {"activo": "AEXC 22", "ppu": "SGXR-61", "tipo": "Excavadora", "modelo": "HX340SL", "marca": "HYUNDAI", "serie": "HHKHE944CE000785", "proveedor": "ANTO SERVICIOS"}, {"activo": "AEXC 23", "ppu": "VPXG-88", "tipo": "Excavadora", "modelo": "SY500H", "marca": "SANY", "serie": "SY048DCD38768", "proveedor": "BBM MAQUINARIAS"}, {"activo": "AEXC 24", "ppu": "TZTY-22", "tipo": "Excavadora", "modelo": "320GX", "marca": "CATERPILLAR", "serie": "CAT00320JWGE00241", "proveedor": "BESALCO"}, {"activo": "AEXC 25", "ppu": "VRBP-43", "tipo": "Excavadora", "modelo": "HX210AL", "marca": "HYUNDAI", "serie": "HHKHK614E0001048", "proveedor": "SOINSA"}, {"activo": "AEXC 26", "ppu": "VJGV-66", "tipo": "Excavadora", "modelo": "HX210AL", "marca": "HYUNDAI", "serie": "HHKHK614TE0001134", "proveedor": "SERGEDEL"}, {"activo": "AEXC 27", "ppu": "VCVF-31", "tipo": "Excavadora", "modelo": "ZX210LC", "marca": "HITACHI", "serie": "HCMDJF60C00000919", "proveedor": "BESALCO"}, {"activo": "AEXC 28", "ppu": "SLHT-40", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "KOMATSU", "serie": "601606", "proveedor": "KOMATSU CUMMINS"}, {"activo": "AEXC 29", "ppu": "PDGW-26", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "KOMATSU", "serie": "KMTPC282TPC601856", "proveedor": "BESALCO"}, {"activo": "AEXC 30", "ppu": "SXJS-29", "tipo": "Excavadora", "modelo": "210GLC", "marca": "JOHN DEERE", "serie": "1F9210GXCPD523436", "proveedor": "SERGEDEL"}, {"activo": "AEXC 31", "ppu": "PDGW-30", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "KOMATSU", "serie": "601832", "proveedor": "BESALCO"}, {"activo": "AEXC 32", "ppu": "VFZY-57", "tipo": "Excavadora", "modelo": "210G", "marca": "HYUNDAI", "serie": "HHKHK614CE0001133", "proveedor": "SOINSA"}, {"activo": "AEXC 33", "ppu": "LPST-52", "tipo": "Excavadora", "modelo": "DX225LC", "marca": "DOOSAN", "serie": "DL06A176592E03", "proveedor": "BESALCO"}, {"activo": "AEXC 34", "ppu": "TBRT-51", "tipo": "Excavadora", "modelo": "XH 300", "marca": "HYUNDAI", "serie": "", "proveedor": "SOINSA"}, {"activo": "AEXC 35", "ppu": "VHPP-52", "tipo": "Excavadora", "modelo": "350G", "marca": "JOHN DEERE", "serie": "", "proveedor": "SERGEDEL"}, {"activo": "AEXC 36", "ppu": "SJTD-22", "tipo": "Excavadora", "modelo": "HX340SL", "marca": "HYUNDAI", "serie": "HHKHE944TED000845", "proveedor": "SERGEDEL"}, {"activo": "AEXC 37", "ppu": "SVPW-20", "tipo": "Excavadora", "modelo": "PC490LC-11E0", "marca": "KOMATSU", "serie": "86478", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "AEXC 38", "ppu": "PDGW-32", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "KOMATSU", "serie": "", "proveedor": "BESALCO"}, {"activo": "AEXC 39", "ppu": "TFJB-96", "tipo": "Excavadora", "modelo": "PC450LC-8", "marca": "KOMATSU", "serie": "", "proveedor": "JRC"}, {"activo": "AEXC 40", "ppu": "SPRG-22", "tipo": "Excavadora", "modelo": "320", "marca": "CATERPILLAR", "serie": "CAT00320KZBN40089", "proveedor": "FINNING"}, {"activo": "AEXC 41", "ppu": "TRLT-55", "tipo": "Excavadora", "modelo": "333", "marca": "CATERPILLAR", "serie": "CAT00333CNEA10012", "proveedor": "BESALCO"}, {"activo": "AEXC 42", "ppu": "TZTY-21", "tipo": "Excavadora", "modelo": "333", "marca": "CATERPILLAR", "serie": "CAT00333LNEA10023", "proveedor": "BESALCO"}, {"activo": "AEXC 43", "ppu": "VBFW-32", "tipo": "Excavadora", "modelo": "210 P", "marca": "JOHN DEERE", "serie": "1FF210PAKRF001435", "proveedor": "SOINSA"}, {"activo": "AEXC 44", "ppu": "VBFW-35", "tipo": "Excavadora", "modelo": "210 P", "marca": "JOHN DEERE", "serie": "1FF210PPATRF001643", "proveedor": "SOINSA"}, {"activo": "AEXC 45", "ppu": "VXHL-19", "tipo": "Excavadora", "modelo": "PC490LC-11E0", "marca": "KOMATSU", "serie": "87014", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "AEXC 46", "ppu": "VXHL-24", "tipo": "Excavadora", "modelo": "PC490LC-11E0", "marca": "KOMATSU", "serie": "87073", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "AEXC 47", "ppu": "PPHX-63", "tipo": "Excavadora", "modelo": "320", "marca": "CATERPILLAR", "serie": "CAT00320PZBN21346", "proveedor": "SERGEDEL"}, {"activo": "AEXC 48", "ppu": "TTPS-73", "tipo": "Excavadora", "modelo": "323 GX", "marca": "CATERPILLAR", "serie": "CAT00323CXEF00221", "proveedor": "ECO RENTAL"}, {"activo": "AEXC 49", "ppu": "VGCP-64", "tipo": "Excavadora", "modelo": "ZX490LC 7H", "marca": "HITACHI", "serie": "HCMJAZ60J00000096", "proveedor": "SALFA RENT"}, {"activo": "AEXC 50", "ppu": "VGCP-76", "tipo": "Excavadora", "modelo": "ZX490LC 7H", "marca": "HITACHI", "serie": "HCMJAZ60J00000135", "proveedor": "SALFA RENT"}, {"activo": "AEXC 51", "ppu": "VPRD-77", "tipo": "Excavadora", "modelo": "ZX490LC 7H", "marca": "HITACHI", "serie": "HCMJAZ60E00000222", "proveedor": "SALFA RENT"}, {"activo": "AGH 01", "ppu": "VRXF-16", "tipo": "Grua Horquilla", "modelo": "D70S 9", "marca": "BOBCAT", "serie": "DM03P5031236LEF01", "proveedor": "SIMMA RENT"}, {"activo": "AGH 02", "ppu": "", "tipo": "Grua Horquilla", "modelo": "55B-X", "marca": "HYUNDAI", "serie": "", "proveedor": "CLEMSA"}, {"activo": "AGH 03", "ppu": "", "tipo": "Grua Horquilla", "modelo": "50DA-9", "marca": "HYUNDAI", "serie": "", "proveedor": "CLEMSA"}, {"activo": "AGN 01", "ppu": "SMR-01690", "tipo": "GENERADOR", "modelo": "GSW 15-22", "marca": "PRAMAC", "serie": "JB1-1003", "proveedor": "SIMMA"}, {"activo": "AGN 02", "ppu": "SMR-02098", "tipo": "GENERADOR", "modelo": "GSW 15", "marca": "PRAMAC", "serie": "PEE268548", "proveedor": "SIMMA RENT"}, {"activo": "AGN 03", "ppu": "SMR-03064", "tipo": "GENERADOR", "modelo": "GPW35Y", "marca": "PRAMAC", "serie": "", "proveedor": ""}, {"activo": "AGN 04", "ppu": "SMR-01656", "tipo": "GENERADOR", "modelo": "GSW30P-BR", "marca": "PRAMAC", "serie": "PEB0007946", "proveedor": "SIMMA RENT"}, {"activo": "AGN 05", "ppu": "SMR-02445", "tipo": "GENERADOR", "modelo": "GPW18Y", "marca": "PRAMAC", "serie": "", "proveedor": ""}, {"activo": "AGN 06", "ppu": "", "tipo": "GENERADOR", "modelo": "QES20", "marca": "ATLAS COPCO", "serie": "WUP502575", "proveedor": "SERVIMAQUI"}, {"activo": "AGN 07", "ppu": "SMR-03027", "tipo": "GENERADOR", "modelo": "GPW 35", "marca": "PRAMAC", "serie": "", "proveedor": "SIMMA RENT"}, {"activo": "AGN 08", "ppu": "BEKA-0916", "tipo": "GENERADOR", "modelo": "GH66PST", "marca": "GH POWER", "serie": "2D2100916", "proveedor": "BEKA"}, {"activo": "AMB 01", "ppu": "LPHJ-32", "tipo": "MINI BUS", "modelo": "SPRINTER 516", "marca": "Mercedes Benz", "serie": "W1V907657NP339651", "proveedor": "ANTO SERVICIO"}, {"activo": "AMC 01", "ppu": "LBDR-52", "tipo": "Minicargador", "modelo": "246D", "marca": "CAT", "serie": "HMR02404", "proveedor": "CAT RENTAL"}, {"activo": "AMC 02", "ppu": "SPRF-97", "tipo": "Minicargador", "modelo": "242D3", "marca": "CAT", "serie": "R2L00685", "proveedor": "CAT RENTAL"}, {"activo": "AMC 03", "ppu": "TTPB-30", "tipo": "Minicargador", "modelo": "246D3", "marca": "CATERPILLAR", "serie": "CAT0246DET9Z01469", "proveedor": "FINNING"}, {"activo": "AMN 01", "ppu": "LXDX-31", "tipo": "MOTONIVELADORA", "modelo": "GD675-5", "marca": "KOMATSU", "serie": "56465", "proveedor": "KOMATSU"}, {"activo": "AMN 02", "ppu": "KKPJ-10", "tipo": "MOTONIVELADORA", "modelo": "GD675-5", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU"}, {"activo": "AMN 03", "ppu": "YW53 45", "tipo": "MOTONIVELADORA", "modelo": "16H", "marca": "CATERPILLAR", "serie": "", "proveedor": "SOINSA"}, {"activo": "AMN 04", "ppu": "TGPD-37", "tipo": "MOTONIVELADORA", "modelo": "140", "marca": "CAT", "serie": "CAT00140HEB201188", "proveedor": "BESALCO"}, {"activo": "AMN 05", "ppu": "TGPD-38", "tipo": "MOTONIVELADORA", "modelo": "140", "marca": "CAT", "serie": "CAT00140CEB201193", "proveedor": "BESALCO"}, {"activo": "AMN 06", "ppu": "LZZD-99", "tipo": "MOTONIVELADORA", "modelo": "770", "marca": "JOHN DEERE", "serie": "1BZ770GAVPD00097", "proveedor": "BESALCO"}, {"activo": "AMN 07", "ppu": "VCJD-82", "tipo": "MOTONIVELADORA", "modelo": "770", "marca": "JOHN DEERE", "serie": "1DW770GXVRF71998", "proveedor": "SERGEDEL"}, {"activo": "AMN 08", "ppu": "SVRC-74", "tipo": "MOTONIVELADORA", "modelo": "GD675-5", "marca": "KOMATSU", "serie": "KMTGD026CPA057082", "proveedor": "KOMATSU"}, {"activo": "AMN 09", "ppu": "TLDB-77", "tipo": "MOTONIVELADORA", "modelo": "140", "marca": "CATERPILLAR", "serie": "CAT00140LEB201187", "proveedor": "BESALCO"}, {"activo": "AMN 10", "ppu": "LTJK-47", "tipo": "MOTONIVELADORA", "modelo": "770G", "marca": "JOHN DEERE", "serie": "", "proveedor": "BESALCO"}, {"activo": "ARC 01", "ppu": "SWHH-61", "tipo": "RODILLO COMPACTADOR", "modelo": "ARS122 BS3", "marca": "AMMAN", "serie": "AIN16358HN3050611", "proveedor": "SERGEDEL"}, {"activo": "ARC 02", "ppu": "TFYK-45", "tipo": "RODILLO COMPACTADOR", "modelo": "BW211D-5SL", "marca": "BOMAG", "serie": "962000000000", "proveedor": "JRC"}, {"activo": "ARC 03", "ppu": "SJKT-89", "tipo": "RODILLO COMPACTADOR", "modelo": "ARS 122", "marca": "AMMANN", "serie": "AIN16358CN3031583", "proveedor": "SIMMA"}, {"activo": "ARC 04", "ppu": "PBFL-89", "tipo": "RODILLO COMPACTADOR", "modelo": "SMR-4110-00882", "marca": "AMMANN", "serie": "", "proveedor": "SIMMA RENT"}, {"activo": "ARC 05", "ppu": "SWHH-58", "tipo": "RODILLO COMPACTADOR", "modelo": "ARS122 BS3", "marca": "AMMANN", "serie": "AIN16358CN3050613", "proveedor": "SIMMA RENT"}, {"activo": "ARC 06", "ppu": "SHCW-59", "tipo": "RODILLO COMPACTADOR", "modelo": "CS12 GC", "marca": "CATERPILLAR", "serie": "CAT0CS12CGCS00352", "proveedor": "FINNING"}, {"activo": "ARC 07", "ppu": "LZZD-85", "tipo": "RODILLO COMPACTADOR", "modelo": "BW220D-5", "marca": "BOMAG", "serie": "962000000000", "proveedor": "BESALCO"}, {"activo": "ARC 08", "ppu": "LXWV-45", "tipo": "RODILLO COMPACTADOR", "modelo": "BW211D-40", "marca": "BOMAG", "serie": "962000000000", "proveedor": "BESALCO"}, {"activo": "ART 01", "ppu": "TFFC-47", "tipo": "RETROEXCAVADORA", "modelo": "310L", "marca": "JOHN DEERE", "serie": "1BZ310LAJNC008741", "proveedor": "SALFA"}, {"activo": "ART 02", "ppu": "TFFC-64", "tipo": "RETROEXCAVADORA", "modelo": "310L", "marca": "JOHN DEERE", "serie": "1BZ310LAVNC008676", "proveedor": "SALFA"}, {"activo": "ART 03", "ppu": "THJS-69", "tipo": "RETROEXCAVADORA", "modelo": "310L", "marca": "JOHN DEERE", "serie": "1BZ310LAKNC008740", "proveedor": "SALFA"}, {"activo": "ART 04", "ppu": "THJS-82", "tipo": "RETROEXCAVADORA", "modelo": "310L", "marca": "JOHN DEERE", "serie": "1BZ310LAJPC009245", "proveedor": "SALFA"}, {"activo": "ART 05", "ppu": "RCHL-27", "tipo": "RETROEXCAVADORA", "modelo": "3CX 4X4", "marca": "JCB", "serie": "", "proveedor": "SERGEDEL"}, {"activo": "ART 06", "ppu": "LPGY-63", "tipo": "RETROEXCAVADORA", "modelo": "3CX 4X4", "marca": "JCB", "serie": "S0R3CXTTKM3088161", "proveedor": "DERCO MAQ"}, {"activo": "ART 07", "ppu": "LPGY-85", "tipo": "RETROEXCAVADORA", "modelo": "3CXTT 4X4", "marca": "JCB", "serie": "S0R3CXTTLN3088332", "proveedor": "DERCO MAQ"}, {"activo": "ART 08", "ppu": "SRYK-92", "tipo": "RETROEXCAVADORA", "modelo": "310L", "marca": "JOHN DEERE", "serie": "1BZ310LACNA006185", "proveedor": "SOINSA"}, {"activo": "ART 09", "ppu": "VBZJ-21", "tipo": "RETROEXCAVADORA", "modelo": "310P", "marca": "JOHN DEERE", "serie": "1BZ310PAESFX03296", "proveedor": "ANTO SERVICIOS"}, {"activo": "ART 10", "ppu": "TKXB-10", "tipo": "RETROEXCAVADORA", "modelo": "310P", "marca": "JOHN DEERE", "serie": "1BZ310PACPCX00027", "proveedor": "SALFA RENT"}, {"activo": "ART 11", "ppu": "TBBH-74", "tipo": "RETROEXCAVADORA", "modelo": "WB 97R", "marca": "KOMATSU", "serie": "", "proveedor": "KOMATSU ARRIENDA"}, {"activo": "ATC 01", "ppu": "SVRC-11", "tipo": "Tracto Camión", "modelo": "R500A", "marca": "SCANIA", "serie": "9BSR6X400N4019918", "proveedor": "SOINSA SPA"}, {"activo": "ATC 02", "ppu": "TBKR-55", "tipo": "Tracto Camión", "modelo": "NEW ACTROS 2645", "marca": "MERCEDES BENZ", "serie": "W1T964414P0604971", "proveedor": "TREK RENTAL"}, {"activo": "ATC 03", "ppu": "VBYS-44", "tipo": "Tracto Camión", "modelo": "R500A", "marca": "SCANIA", "serie": "9BSR6X400S4092362", "proveedor": "SOINSA"}, {"activo": "ATC 04", "ppu": "TSYB-17", "tipo": "Tracto Camión", "modelo": "R500A", "marca": "SCANIA", "serie": "9BSR6X400R4066302", "proveedor": "ANTO SERVICIOS"}, {"activo": "ATC 05", "ppu": "TRLT-30", "tipo": "Tracto Camión", "modelo": "FMX", "marca": "VOLVO", "serie": "YV2XG20D8RA340468", "proveedor": "SERGEDEL"}, {"activo": "ATI 01", "ppu": "SMR-02175", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00228913", "proveedor": "SIMMA"}, {"activo": "ATI 02", "ppu": "SMR-02338", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00230902", "proveedor": "SIMMA"}, {"activo": "ATI 03", "ppu": "SMR-02033", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV6 KOHL LED", "marca": "WACKER", "serie": "WNCLTV01KPUM15231", "proveedor": "SIMMA"}, {"activo": "ATI 04", "ppu": "SMR-02037", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "WNCLTV01EPUN15224", "proveedor": "SIMMA"}, {"activo": "ATI 05", "ppu": "SMR-02346", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00230910", "proveedor": "SIMMA"}, {"activo": "ATI 06", "ppu": "SMR-02240", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00229210", "proveedor": "SIMMA"}, {"activo": "ATI 07", "ppu": "SMR-02246", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00229216", "proveedor": "SIMMA"}, {"activo": "ATI 08", "ppu": "TI TIM90080", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTM9", "marca": "JCB", "serie": "1699914", "proveedor": "DERCO MAQ"}, {"activo": "ATI 09", "ppu": "TI TIM90083", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTM9", "marca": "JCB", "serie": "1699629", "proveedor": "DERCO MAQ"}, {"activo": "ATI 10", "ppu": "SMR-02342", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00228920", "proveedor": "SIMMA"}, {"activo": "ATI 11", "ppu": "SMR-02926", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00238396", "proveedor": "SIMMARENT"}, {"activo": "ATI 12", "ppu": "SMR-02601", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00234332", "proveedor": "SIMMARENT"}, {"activo": "ATI 13", "ppu": "SMR-02505", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00233272", "proveedor": "SIMMARENT"}, {"activo": "ATI 14", "ppu": "SMR-02512", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00233279", "proveedor": "SIMMARENT"}, {"activo": "ATI 15", "ppu": "SMR-02514", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00233281", "proveedor": "SIMMARENT"}, {"activo": "ATI 16", "ppu": "SMR-02515", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00233282", "proveedor": "SIMMARENT"}, {"activo": "ATI 17", "ppu": "SMR-02979", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00238961", "proveedor": "SIMMARENT"}, {"activo": "ATI 18", "ppu": "SMR-02630", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "HG10002651", "proveedor": "SIMMARENT"}, {"activo": "ATI 19", "ppu": "SMR-02501", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00233268", "proveedor": "SIMMARENT"}, {"activo": "ATI 20", "ppu": "SMR-02983", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8 K3", "marca": "PRAMAC", "serie": "PEC00238965", "proveedor": "SIMMARENT"}, {"activo": "ATI 21", "ppu": "SMR-02600", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LSW8T", "marca": "PRAMAC", "serie": "PEC00234331", "proveedor": "SIMMARENT"}, {"activo": "ATI 22", "ppu": "BK-1548", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "WNML0302TP0001548", "proveedor": "BEKA"}, {"activo": "ATI 23", "ppu": "BK-2877", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT4", "marca": "WACKER NEUSON", "serie": "5XFLN0415RM003835", "proveedor": "BEKA"}, {"activo": "ATI 24", "ppu": "BK-1685", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "5XFLN041XRM002485", "proveedor": "BEKA"}, {"activo": "ATI 25", "ppu": "BK-1550", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "5XFLN0415RM002152", "proveedor": "BEKA"}, {"activo": "ATI 26", "ppu": "BK-1674", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "5XFLN0415RM002474", "proveedor": "BEKA"}, {"activo": "ATI 27", "ppu": "BK-1667", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "5XFLN0418RM002467", "proveedor": "BEKA"}, {"activo": "ATI 28", "ppu": "BK-1666", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "5XFLN0416RM002466", "proveedor": "BEKA"}, {"activo": "ATI 29", "ppu": "BK-2106", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0101EM0002106", "proveedor": "BEKA"}, {"activo": "ATI 30", "ppu": "BK-7968", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV6K", "marca": "WACKER NEUSON", "serie": "WNCLTV02HPUM07986", "proveedor": "BEKA"}, {"activo": "ATI 31", "ppu": "BK-7990", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV6K", "marca": "WACKER NEUSON", "serie": "WNCLTV02EPUM07990", "proveedor": "BEKA"}, {"activo": "ATI 32", "ppu": "BK-1537", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT6", "marca": "WACKER NEUSON", "serie": "WNML0303JP0001537", "proveedor": "BEKA"}, {"activo": "ATI 33", "ppu": "BK-2870", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTT4", "marca": "WACKER NEUSON", "serie": "WNML0303CP0002870", "proveedor": "BEKA"}, {"activo": "ATI 34", "ppu": "BK-2104", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFLV0413PM003524", "proveedor": "BEKA"}, {"activo": "ATI 35", "ppu": "BK-2901", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFL0419PM007318", "proveedor": "BEKA"}, {"activo": "ATI 36", "ppu": "BK-2095", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFLV0412PM003515", "proveedor": "BEKA"}, {"activo": "ATI 37", "ppu": "BK-2092", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFLV0415PM003511", "proveedor": "BEKA"}, {"activo": "ATI 38", "ppu": "BK-2108", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFL0410PM003528", "proveedor": "BEKA"}, {"activo": "ATI 39", "ppu": "BK-1655", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "5XFLV041XPM001544", "proveedor": "BEKA"}, {"activo": "ATI 40", "ppu": "BK-2885", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0303TP0002885", "proveedor": "BEKA"}, {"activo": "ATI 41", "ppu": "BK-2851", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0303HP0002851", "proveedor": "BEKA"}, {"activo": "ATI 42", "ppu": "BK-2849", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0303EP0002849", "proveedor": "BEKA"}, {"activo": "ATI 43", "ppu": "BK-2875", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0303CP0002875", "proveedor": "BEKA"}, {"activo": "ATI 44", "ppu": "BK-2872", "tipo": "TORRE DE ILUMINACIÓN", "modelo": "LTV4L", "marca": "WACKER NEUSON", "serie": "WNML0303PP0002872", "proveedor": "BEKA"}, {"activo": "BUL 14", "ppu": "FFFZ-34", "tipo": "Bulldozer", "modelo": "D10T", "marca": "Caterpillar", "serie": "RJG04160", "proveedor": "THM"}, {"activo": "BUL 17", "ppu": "JYYG-36", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "MB800201", "proveedor": "THM"}, {"activo": "BUL 18", "ppu": "KTWD-57", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "TWG00820", "proveedor": "THM"}, {"activo": "BUL 19", "ppu": "KTWD-56", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "TWG00819", "proveedor": "THM"}, {"activo": "BUL 20", "ppu": "LKPX-11", "tipo": "Bulldozer", "modelo": "850J", "marca": "John Deere", "serie": "1BZ850JACJD000067", "proveedor": "THM"}, {"activo": "BUL 21", "ppu": "LGZX-16", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "MB800418", "proveedor": "THM"}, {"activo": "BUL 22", "ppu": "LJVR-48", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "TWG00879", "proveedor": "THM"}, {"activo": "BUL 23", "ppu": "LPDF-41", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "TWG00901", "proveedor": "THM"}, {"activo": "BUL 24", "ppu": "LWCT-34", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "TWG00904", "proveedor": "THM"}, {"activo": "BUL 25", "ppu": "RSCB-32", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT00D8TCMB800745", "proveedor": "THM"}, {"activo": "BUL 26", "ppu": "SGXG-38", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "J3D00321", "proveedor": "THM"}, {"activo": "BUL 27", "ppu": "SJRD-42", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT00D8TJMB800895", "proveedor": "THM"}, {"activo": "BUL 28", "ppu": "SVFL-19", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8AAE800307", "proveedor": "THM"}, {"activo": "BUL 29", "ppu": "SVFL-21", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8LAE800308", "proveedor": "THM"}, {"activo": "BUL 30", "ppu": "LZFB-69", "tipo": "Bulldozer", "modelo": "D10T", "marca": "Caterpillar", "serie": "RAB78001", "proveedor": "THM"}, {"activo": "BUL 31", "ppu": "TBRF-63", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8CAE800362", "proveedor": "THM"}, {"activo": "BUL 32", "ppu": "TBRF-62", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8TAE800461", "proveedor": "THM"}, {"activo": "BUL 33", "ppu": "TFJG-95", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8JAE800366", "proveedor": "THM"}, {"activo": "BUL 34", "ppu": "TFJG-92", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8TAE800458", "proveedor": "THM"}, {"activo": "BUL 35", "ppu": "TFJG-89", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT00D8TJMB800895", "proveedor": "THM"}, {"activo": "BUL 36", "ppu": "TFJG-91", "tipo": "Bulldozer", "modelo": "D8T", "marca": "Caterpillar", "serie": "CAT000D8AAE800551", "proveedor": "THM"}, {"activo": "BUL 37", "ppu": "SWVJ-55", "tipo": "Bulldozer", "modelo": "D9T", "marca": "Caterpillar", "serie": "CAT000D9JJ3D00361", "proveedor": "THM"}, {"activo": "BUL 38", "ppu": "VJDY-52", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8KKD800311", "proveedor": "THM"}, {"activo": "BUL 39", "ppu": "VTBX-72", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8CEJS00700", "proveedor": "THM"}, {"activo": "BUL 40", "ppu": "VTBX-65", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8JEJS00699", "proveedor": "THM"}, {"activo": "BUL 41", "ppu": "VTSS-83", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8HEJS00709", "proveedor": "THM"}, {"activo": "BUL 42", "ppu": "VTSS-93", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8AEJS00710", "proveedor": "THM"}, {"activo": "BUL 43", "ppu": "VYYJ-13", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8TEJS00830", "proveedor": "THM"}, {"activo": "BUL 44", "ppu": "VYYJ-12", "tipo": "Bulldozer", "modelo": "D8", "marca": "Caterpillar", "serie": "CAT000D8CEJS00851", "proveedor": "THM"}, {"activo": "CA 08", "ppu": "LJLF-50", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162K0311653", "proveedor": "THM"}, {"activo": "CA 09", "ppu": "LJLF-49", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162K0271748", "proveedor": "THM"}, {"activo": "CA 10", "ppu": "LJLF-51", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358947", "proveedor": "THM"}, {"activo": "CA 11", "ppu": "LJLF-52", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358949", "proveedor": "THM"}, {"activo": "CA 12", "ppu": "LJSH-43", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358950", "proveedor": "THM"}, {"activo": "CA 13", "ppu": "LJSH-45", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358951", "proveedor": "THM"}, {"activo": "CA 14", "ppu": "LJSH-46", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358952", "proveedor": "THM"}, {"activo": "CA 15", "ppu": "LJSH-44", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0358948", "proveedor": "THM"}, {"activo": "CA 16", "ppu": "LJSH-86", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0359985", "proveedor": "THM"}, {"activo": "CA 17", "ppu": "LJSH-89", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0359625", "proveedor": "THM"}, {"activo": "CA 18", "ppu": "LJSJ-35", "tipo": "Camión Aljibe", "modelo": "Actros 3336K", "marca": "Mercedes Benz", "serie": "WDB932162L0359987", "proveedor": "THM"}, {"activo": "CB 01", "ppu": "JJ2370", "tipo": "Cama Baja", "modelo": "SRTCB CD 50 3R", "marca": "Tremac", "serie": "3302", "proveedor": "THM"}, {"activo": "CB 02", "ppu": "JJ6381", "tipo": "Cama Baja", "modelo": "SRCTRBPD0460", "marca": "Randon", "serie": "9ADC164477M252051", "proveedor": "THM"}, {"activo": "CB 04", "ppu": "JK6876", "tipo": "Cama Baja", "modelo": "470 DN-EX", "marca": "Choice", "serie": "1C9DN5248AK883412", "proveedor": "THM"}, {"activo": "CC 04", "ppu": "JPSH-44", "tipo": "Camión Combustible", "modelo": "816 XL AT", "marca": "Hino", "serie": "JHHZCS0H1HK008007", "proveedor": "THM"}, {"activo": "CC 05", "ppu": "LKPS-45", "tipo": "Camión Combustible", "modelo": "816 XL AT", "marca": "Hino", "serie": "JHHZCS0H1KK010153", "proveedor": "THM"}, {"activo": "CF 06", "ppu": "JTJJ-78", "tipo": "Cargador Frontal", "modelo": "966L", "marca": "Caterpillar", "serie": "FRS01072", "proveedor": "THM"}, {"activo": "CF 07", "ppu": "LRTH-84", "tipo": "Cargador Frontal", "modelo": "724K", "marca": "John Deere", "serie": "1BZ724KXEKD001055", "proveedor": "THM"}, {"activo": "CF 08", "ppu": "LPDD-74", "tipo": "Cargador Frontal", "modelo": "966L", "marca": "Caterpillar", "serie": "FRS01582", "proveedor": "THM"}, {"activo": "CF 09", "ppu": "VBZF-51", "tipo": "Cargador Frontal", "modelo": "L 566", "marca": "LIEBHERR", "serie": "1BZ724KXEKD001055", "proveedor": "THM"}, {"activo": "CF 10", "ppu": "VHCW-28", "tipo": "Cargador Frontal", "modelo": "966", "marca": "Caterpillar", "serie": "CAT00966KM7R10275", "proveedor": "THM"}, {"activo": "CL 01", "ppu": "DXZZ-17", "tipo": "Camión Lubricador", "modelo": "XZU 7.5L", "marca": "Hino", "serie": "JHHYCP1H0CK002859", "proveedor": "THM"}, {"activo": "CL 02", "ppu": "HWVJ-21", "tipo": "Camión Lubricador", "modelo": "816L AT", "marca": "Hino", "serie": "JHHYCS0HXGK010753", "proveedor": "THM"}, {"activo": "CL 03", "ppu": "JPSH-48", "tipo": "Camión Lubricador", "modelo": "816L AT", "marca": "Hino", "serie": "JHHYCS0H1HK014403", "proveedor": "THM"}, {"activo": "CL 04", "ppu": "JPSH-50", "tipo": "Camión Lubricador", "modelo": "816L AT", "marca": "Hino", "serie": "JHHYCS0H8HK014348", "proveedor": "THM"}, {"activo": "CL 05", "ppu": "JPSH-45", "tipo": "Camión Lubricador", "modelo": "816L AT", "marca": "Hino", "serie": "JHHYCS0H4HK014492", "proveedor": "THM"}, {"activo": "CR 01", "ppu": "LKPS-46", "tipo": "Camión Plano", "modelo": "FG 1726 AT", "marca": "Hino", "serie": "JHDFG8JM7JXX10266", "proveedor": "THM"}, {"activo": "CT 13", "ppu": "HVZW-58", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315G0014939", "proveedor": "THM"}, {"activo": "CT 14", "ppu": "HVZW-59", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315G0014940", "proveedor": "THM"}, {"activo": "CT 15", "ppu": "LJLF-53", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315K0305188", "proveedor": "THM"}, {"activo": "CT 16", "ppu": "LJSJ-31", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315K0306671", "proveedor": "THM"}, {"activo": "CT 17", "ppu": "LJSJ-32", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315K0306672", "proveedor": "THM"}, {"activo": "CT 18", "ppu": "LJSJ-33", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315K0306673", "proveedor": "THM"}, {"activo": "CT 19", "ppu": "LJSJ-34", "tipo": "Camión Tolva", "modelo": "Actros 4144K", "marca": "Mercedes Benz", "serie": "WDB932315L0357830", "proveedor": "THM"}, {"activo": "CT 20", "ppu": "SKKS-63", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0589602", "proveedor": "THM"}, {"activo": "CT 21", "ppu": "SKKV-78", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0599390", "proveedor": "THM"}, {"activo": "CT 22", "ppu": "SKKV-79", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0621779", "proveedor": "THM"}, {"activo": "CT 23", "ppu": "SKKV-80", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0621777", "proveedor": "THM"}, {"activo": "CT 24", "ppu": "SKKS-87", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0588505", "proveedor": "THM"}, {"activo": "CT 25", "ppu": "SKKS-88", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0584603", "proveedor": "THM"}, {"activo": "CT 26", "ppu": "SLTL-69", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0623051", "proveedor": "THM"}, {"activo": "CT 27", "ppu": "SLTL-76", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0622098", "proveedor": "THM"}, {"activo": "CT 28", "ppu": "SXTS-36", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0635308", "proveedor": "THM"}, {"activo": "CT 29", "ppu": "SXTS-37", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0648289", "proveedor": "THM"}, {"activo": "CT 30", "ppu": "SXTS-50", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0635305", "proveedor": "THM"}, {"activo": "CT 31", "ppu": "SXTS-51", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0613266", "proveedor": "THM"}, {"activo": "CT 32", "ppu": "SXTS-52", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0649229", "proveedor": "THM"}, {"activo": "CT 33", "ppu": "SXTS-60", "tipo": "Camión Tolva", "modelo": "Arocs 4848K", "marca": "Mercedes Benz", "serie": "W1T964231P0648674", "proveedor": "THM"}, {"activo": "EXC 13", "ppu": "HVSF-40", "tipo": "Excavadora", "modelo": "290G LC", "marca": "John Deere", "serie": "1FF290GXCED706007", "proveedor": "THM"}, {"activo": "EXC 15", "ppu": "HWFB-67", "tipo": "Excavadora", "modelo": "ZAXIS 670LC", "marca": "Hitachi", "serie": "HMCJBFK0A00050065", "proveedor": "THM"}, {"activo": "EXC 16", "ppu": "HWFB-66", "tipo": "Excavadora", "modelo": "ZAXIS 670LC", "marca": "Hitachi", "serie": "HMCJBFK0A00050066", "proveedor": "THM"}, {"activo": "EXC 17", "ppu": "JJXK-79", "tipo": "Excavadora", "modelo": "210GLC", "marca": "John Deere", "serie": "1F9210GXPGD520399", "proveedor": "THM"}, {"activo": "EXC 18", "ppu": "JJXK-78", "tipo": "Excavadora", "modelo": "210GLC", "marca": "John Deere", "serie": "1F9210GXHGD520428", "proveedor": "THM"}, {"activo": "EXC 20", "ppu": "JJXK-93", "tipo": "Excavadora", "modelo": "210GLC", "marca": "John Deere", "serie": "1F9210GXCGD520464", "proveedor": "THM"}, {"activo": "EXC 23", "ppu": "LPDF-39", "tipo": "Excavadora", "modelo": "320-07", "marca": "Caterpillar", "serie": "BR600319", "proveedor": "THM"}, {"activo": "EXC 24", "ppu": "LPDF-38", "tipo": "Excavadora", "modelo": "345", "marca": "Caterpillar", "serie": "BR600326", "proveedor": "THM"}, {"activo": "EXC 25", "ppu": "LTJH-81", "tipo": "Excavadora", "modelo": "PC210", "marca": "Komatsu", "serie": "600196", "proveedor": "THM"}, {"activo": "EXC 26", "ppu": "PGKX-60", "tipo": "Excavadora", "modelo": "320-07", "marca": "Caterpillar", "serie": "BR620257", "proveedor": "THM"}, {"activo": "EXC 27", "ppu": "SJRD-39", "tipo": "Excavadora", "modelo": "330", "marca": "Caterpillar", "serie": "CAT00330EKEL30069", "proveedor": "THM"}, {"activo": "EXC 28", "ppu": "SJRD-37", "tipo": "Excavadora", "modelo": "330C", "marca": "Caterpillar", "serie": "KEL30039", "proveedor": "THM"}, {"activo": "EXC 29", "ppu": "SSBS-35", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601580", "proveedor": "THM"}, {"activo": "EXC 30", "ppu": "SSBS-34", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601581", "proveedor": "THM"}, {"activo": "EXC 31", "ppu": "SSBS-33", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601601", "proveedor": "THM"}, {"activo": "EXC 32", "ppu": "SSBS-37", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601608", "proveedor": "THM"}, {"activo": "EXC 33", "ppu": "SSBS-36", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601610", "proveedor": "THM"}, {"activo": "EXC 34", "ppu": "TBPZ-28", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601657", "proveedor": "THM"}, {"activo": "EXC 35", "ppu": "TBPZ-26", "tipo": "Excavadora", "modelo": "PC210LC 10M0", "marca": "Komatsu", "serie": "601658", "proveedor": "THM"}, {"activo": "EXC 36", "ppu": "TBRF-64", "tipo": "Excavadora", "modelo": "330", "marca": "Caterpillar", "serie": "CAT00330HKEL30474", "proveedor": "THM"}, {"activo": "EXC 37", "ppu": "TFHZ-96", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336JSP921101", "proveedor": "THM"}, {"activo": "EXC 38", "ppu": "TFHZ-95", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336ASP921104", "proveedor": "THM"}, {"activo": "EXC 39", "ppu": "TFHZ-92", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336LSP921105", "proveedor": "THM"}, {"activo": "EXC 40", "ppu": "TFJB-14", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336ESP921107", "proveedor": "THM"}, {"activo": "EXC 41", "ppu": "TFJB-12", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336CSP921108", "proveedor": "THM"}, {"activo": "EXC 42", "ppu": "TFJB-10", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336TSP921109", "proveedor": "THM"}, {"activo": "EXC 43", "ppu": "THFF-43", "tipo": "Excavadora", "modelo": "345", "marca": "Caterpillar", "serie": "CAT00345CHYR20081", "proveedor": "THM"}, {"activo": "EXC 44", "ppu": "THFD-38", "tipo": "Excavadora", "modelo": "345", "marca": "Caterpillar", "serie": "CAT00345THYR20082", "proveedor": "THM"}, {"activo": "EXC 45", "ppu": "THFD-41", "tipo": "Excavadora", "modelo": "345 07GC", "marca": "Caterpillar", "serie": "CAT00345PHYR20083", "proveedor": "THM"}, {"activo": "EXC 46", "ppu": "TJPY-77", "tipo": "Excavadora", "modelo": "345GC", "marca": "Caterpillar", "serie": "CAT00345KHYR20084", "proveedor": "THM"}, {"activo": "EXC 47", "ppu": "TJPY-75", "tipo": "Excavadora", "modelo": "345GC", "marca": "Caterpillar", "serie": "CAT00345JHYR20085", "proveedor": "THM"}, {"activo": "EXC 48", "ppu": "TVJK-35", "tipo": "Excavadora", "modelo": "320-07", "marca": "Caterpillar", "serie": "CAT00320TKFE40122", "proveedor": "THM"}, {"activo": "EXC 49", "ppu": "TVVD-28", "tipo": "Excavadora", "modelo": "SY385H", "marca": "Sany", "serie": "0F5110372R3L78031", "proveedor": "THM"}, {"activo": "EXC 50", "ppu": "TWLG-51", "tipo": "Excavadora", "modelo": "XE215DA", "marca": "XCMG", "serie": "XUGA2151J PKA10309", "proveedor": "THM"}, {"activo": "EXC 51", "ppu": "VBYT-13", "tipo": "Excavadora", "modelo": "336", "marca": "Caterpillar", "serie": "CAT00336LSYL30085", "proveedor": "THM"}, {"activo": "EXC 52", "ppu": "VBYT-11", "tipo": "Excavadora", "modelo": "320", "marca": "Caterpillar", "serie": "CAT00320AKFE40175", "proveedor": "THM"}, {"activo": "EXC 53", "ppu": "VPHZ-94", "tipo": "Excavadora", "modelo": "320", "marca": "Caterpillar", "serie": "CAT00320KKFE50054", "proveedor": "THM"}, {"activo": "EXC 54", "ppu": "VPHR-44", "tipo": "Excavadora", "modelo": "330", "marca": "Caterpillar", "serie": "CAT00330HXNB50308", "proveedor": "THM"}, {"activo": "EXC 56", "ppu": "VZTV-84", "tipo": "Excavadora", "modelo": "R922 LC", "marca": "LIEBHERR", "serie": "WLH21442EZD055263", "proveedor": "THM"}, {"activo": "EXC 55", "ppu": "VZTV-81", "tipo": "Excavadora", "modelo": "R922 LC", "marca": "LIEBHERR", "serie": "WLH21442EZD055262", "proveedor": "THM"}, {"activo": "GH 01", "ppu": "KBWF-70", "tipo": "Grua Horquilla", "modelo": "FD30T-17", "marca": "Komatsu", "serie": "M229349013", "proveedor": "THM"}, {"activo": "GH 02", "ppu": "LTGW-65", "tipo": "Grua Horquilla", "modelo": "D50SC-5", "marca": "Doosan", "serie": "FDB08-1130-01596", "proveedor": "THM"}, {"activo": "GN 01", "ppu": "N/A", "tipo": "Generador", "modelo": "GSW30", "marca": "Pramac", "serie": "WUP500784", "proveedor": "THM"}, {"activo": "GN 02", "ppu": "N/A", "tipo": "Generador", "modelo": "GS110KVA", "marca": "Vielco", "serie": "", "proveedor": "THM"}, {"activo": "GN 03", "ppu": "N/A", "tipo": "Generador", "modelo": "", "marca": "", "serie": "", "proveedor": "THM"}, {"activo": "GN 04", "ppu": "N/A", "tipo": "Generador", "modelo": "QES 40KD", "marca": "Atlas Copco", "serie": "WPU501608", "proveedor": "THM"}, {"activo": "GN 05", "ppu": "N/A", "tipo": "Generador", "modelo": "QES 40KD", "marca": "Atlas Copco", "serie": "WPU501606", "proveedor": "THM"}, {"activo": "GN 06", "ppu": "N/A", "tipo": "Generador", "modelo": "GS700D", "marca": "Kolvok", "serie": "YN2112J1606", "proveedor": "THM"}, {"activo": "MH 02", "ppu": "", "tipo": "Martillo", "modelo": "CP1150", "marca": "Atlas Copco", "serie": "313", "proveedor": "THM"}, {"activo": "MH 03", "ppu": "", "tipo": "Martillo", "modelo": "4700", "marca": "Atlas Copco", "serie": "", "proveedor": "THM"}, {"activo": "MN 08", "ppu": "LKPX-13", "tipo": "Motoniveladora", "modelo": "672G", "marca": "John Deere", "serie": "1DW672GXKJD687440", "proveedor": "THM"}, {"activo": "MN 09", "ppu": "LXDH-20", "tipo": "Motoniveladora", "modelo": "872G", "marca": "John Deere", "serie": "1DW872GXEKD702474", "proveedor": "THM"}, {"activo": "MN 10", "ppu": "LXDH-19", "tipo": "Motoniveladora", "modelo": "872G", "marca": "John Deere", "serie": "1DW872GXVKD702470", "proveedor": "THM"}, {"activo": "MN 11", "ppu": "RKSP-54", "tipo": "Motoniveladora", "modelo": "150", "marca": "Caterpillar", "serie": "CAT00150EB5500321", "proveedor": "THM"}, {"activo": "MN 12", "ppu": "RZBJ-76", "tipo": "Motoniveladora", "modelo": "150", "marca": "Caterpillar", "serie": "CAT00150PB5500372", "proveedor": "THM"}, {"activo": "MN 13", "ppu": "THVD-78", "tipo": "Motoniveladora", "modelo": "772G", "marca": "John Deere", "serie": "iBZ772GAEPD000004", "proveedor": "THM"}, {"activo": "MN 14", "ppu": "THVD-76", "tipo": "Motoniveladora", "modelo": "772G", "marca": "John Deere", "serie": "1BZ772GAEPD000005", "proveedor": "THM"}, {"activo": "MN 15", "ppu": "VBYT-10", "tipo": "Motoniveladora", "modelo": "140", "marca": "Caterpillar", "serie": "CAT00140JEB201278", "proveedor": "THM"}, {"activo": "MN 16", "ppu": "VVDY-67", "tipo": "Motoniveladora", "modelo": "160", "marca": "Caterpillar", "serie": "CAT00160PEB710202", "proveedor": "THM"}, {"activo": "RA 01", "ppu": "JF6526-K", "tipo": "Rampla", "modelo": "AG,SR,CASP,3E,LS", "marca": "Guerra", "serie": "9AA07133G7C069397", "proveedor": "THM"}, {"activo": "RC 01", "ppu": "LKPX-12", "tipo": "Rodillo Compactador", "modelo": "3412", "marca": "Hamm", "serie": "WGH0H180HHAA03978", "proveedor": "THM"}, {"activo": "RT 02", "ppu": "LKPX-10", "tipo": "Retroexcavadora", "modelo": "310L", "marca": "John Deere", "serie": "1T0310LXCJD341977", "proveedor": "THM"}, {"activo": "RT 03", "ppu": "LRTH-85", "tipo": "Retroexcavadora", "modelo": "310L", "marca": "John Deere", "serie": "1BZ310LACKC002063", "proveedor": "THM"}, {"activo": "SL 01", "ppu": "", "tipo": "Motosoldadora", "modelo": "500S", "marca": "Denyo", "serie": "", "proveedor": "THM"}, {"activo": "TC 05", "ppu": "TC-9246", "tipo": "Tracto Camión", "modelo": "T800", "marca": "Kenworth", "serie": "F818274", "proveedor": "THM"}, {"activo": "TC 06", "ppu": "LJLF-54", "tipo": "Tracto Camión", "modelo": "NEW ACTROS 2645 S", "marca": "Mercedes Benz", "serie": "WDB964414L0355756", "proveedor": "THM"}, {"activo": "TC 07", "ppu": "PYHL-42", "tipo": "Tracto Camión", "modelo": "NEW ACTROS 2645 S 33", "marca": "Mercedes Benz", "serie": "W1T964414N0507630", "proveedor": "THM"}, {"activo": "TC 08", "ppu": "RJKZ-21", "tipo": "Tracto Camión", "modelo": "NEW ACTROS 3351 S 33", "marca": "Mercedes Benz", "serie": "W1T964416N0527573", "proveedor": "THM"}, {"activo": "TI 01", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209255", "proveedor": "THM"}, {"activo": "TI 02", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209256", "proveedor": "THM"}, {"activo": "TI 03", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209257", "proveedor": "THM"}, {"activo": "TI 04", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209258", "proveedor": "THM"}, {"activo": "TI 05", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209259", "proveedor": "THM"}, {"activo": "TI 06", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "Atlas Copco", "serie": "ESF209260", "proveedor": "THM"}, {"activo": "TI 07", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "Atlas Copco", "serie": "WUX903391", "proveedor": "THM"}, {"activo": "TI 08", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "Atlas Copco", "serie": "WXX903390", "proveedor": "THM"}, {"activo": "TI 09", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "Atlas Copco", "serie": "WUX904810", "proveedor": "THM"}, {"activo": "TI 10", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX904808", "proveedor": "THM"}, {"activo": "TI 11", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX905332", "proveedor": "THM"}, {"activo": "TI 12", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX906096", "proveedor": "THM"}, {"activo": "TI 13", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX906099", "proveedor": "THM"}, {"activo": "TI 14", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX906102", "proveedor": "THM"}, {"activo": "TI 15", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX906111", "proveedor": "THM"}, {"activo": "TI 16", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Z482", "marca": "ATLAS COPCO", "serie": "WUX906112", "proveedor": "THM"}, {"activo": "TI 17", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "ATLAS COPCO", "serie": "CESF210172", "proveedor": "THM"}, {"activo": "TI 18", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "ATLAS COPCO", "serie": "ESF210168", "proveedor": "THM"}, {"activo": "TI 19", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "ATLAS COPCO", "serie": "CESF210173", "proveedor": "THM"}, {"activo": "TI 20", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "Hiligth H6+", "marca": "ATLAS COPCO", "serie": "CESF210170", "proveedor": "THM"}, {"activo": "TI 21", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "MASTER LINE", "marca": "BE ENERGY", "serie": "201302-0050", "proveedor": "THM"}, {"activo": "TI 22", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "MASTER LINE", "marca": "BE ENERGY", "serie": "201302-0048", "proveedor": "THM"}, {"activo": "TI 23", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "MASTER LINE", "marca": "BE ENERGY", "serie": "201302-0051", "proveedor": "THM"}, {"activo": "TI 24", "ppu": "N/A", "tipo": "Torre de Iluminación", "modelo": "MASTER LINE", "marca": "BE ENERGY", "serie": "201302-0049", "proveedor": "THM"}], LOGO='data:image/jpeg;base64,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';
+const $=id=>document.getElementById(id), e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fields=['folio','activo','tipo','marca','modelo','serie','proveedor','ppu','interno','contrato','faena','cc','horometro','kilometraje','muestrasAceite','fechaInforme','fechaFalla','elaborado','responsable','estadoEquipo','titulo','sistema','descripcion','diagnostico','causa','acciones','recomendaciones','ot','bl','pm','gestion','compromiso','cierre','observaciones'];
+const autofields=['tipo','marca','modelo','serie','proveedor','ppu'];
+const motives={MC:'Mantención correctiva',MP:'Mantención preventiva',MPD:'Mantención predictiva',PA:'Plan de acción'};const levels=['BAJA','MEDIA','ALTA'];
+let choice={motivo:'',criticidad:''}, photos=[], materials=[], samples=[], currentId='', dirty=false, history=[], storageOK=true, busyPhotos=false;
+const storeKey='THM_INFORMES_FALLA_REV2';
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const dateNow=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const norm=v=>String(v??'').trim().toUpperCase().replace(/[\s-]+/g,'');
+const byCode=new Map(DB.map(x=>[norm(x.activo),x]));
+function status(msg,error=false){$('status').textContent=msg;$('status').classList.toggle('error',error)}
+try{history=JSON.parse(localStorage.getItem(storeKey)||'[]');if(!Array.isArray(history))history=[]}catch{storageOK=false;history=[]}
+$('activos').innerHTML=DB.map(a=>`<option value="${e(a.activo)}">${e([a.tipo,a.marca,a.modelo,a.ppu].filter(Boolean).join(' · '))}</option>`).join('');
+const specialContracts=['163','164','165'];
+function internalNumber(activo,ppu,contrato){if(!activo||!contrato)return '';if(!specialContracts.includes(contrato))return activo;const clean=String(ppu||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return clean.length>=4?'C-'+clean.slice(-4):''}
+function updateInternal(){let a=byCode.get(norm($('activo').value));let c=$('contrato').value;$('interno').value=internalNumber(a?.activo||'', $('ppu').value,c);$('internalHint').textContent=!c?'Selecciona el contrato.':!a?'Selecciona un ID ACTIVO válido.':specialContracts.includes(c)?($('interno').value?'C- + últimos 4 caracteres alfanuméricos de PPU.':'PPU ausente o insuficiente: verificar en la base.'):'Igual al ID ACTIVO (otros contratos y RENTAL).'}
+$('contrato').addEventListener('change',updateInternal);
+function fillAsset(){const match=byCode.get(norm($('activo').value));autofields.forEach(k=>$(k).value=match?.[k]||'');$('assetMsg').textContent=match?'Activo identificado en BD.xlsx.':$('activo').value?'ID no encontrado: selecciona un activo de la lista.':'Selecciona el ID ACTIVO para completar los datos.';if(match)$('activo').value=match.activo;updateInternal();dirty=true}
+$('activo').addEventListener('change',fillAsset);$('activo').addEventListener('input',()=>{const m=byCode.get(norm($('activo').value));autofields.forEach(k=>$(k).value=m?.[k]||'');$('assetMsg').textContent=m?'Activo identificado en BD.xlsx.':'Selecciona un ID de la lista.';updateInternal()});
+function selectChoice(group,value){choice[group]=value;$(group).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));if(group==='motivo')$('motivoText').textContent=motives[value]||'MC: correctiva · MP: preventiva · MPD: predictiva · PA: plan de acción'}
+for(const group of ['motivo','criticidad'])$(group).addEventListener('click',ev=>{let b=ev.target.closest('button[data-value]');if(b){selectChoice(group,b.dataset.value);dirty=true}});
+fields.forEach(k=>$(k).addEventListener('input',()=>dirty=true));
+const compartments=['MT · Motor','HID · Sistema hidráulico','TR · Transmisión','MTG · Motor de giro','MFI · Mando final izquierdo','MFD · Mando final derecho','DIF-D · Diferencial delantero','DIF-T · Diferencial trasero','EJE-D · Eje delantero','EJE-T · Eje trasero','CV · Convertidor de torque','RED · Reductor','OTR · Otro'];
+function blankSample(){return {compartimento:'',numero:'',fecha:'',horas:'',resultado:''}}
+function renderSamples(){const yes=$('muestrasAceite').value==='SI';$('sampleBlock').hidden=!yes;$('sampleRows').innerHTML=samples.map((m,i)=>`<tr><td><select aria-label="Compartimento ${i+1}" data-i="${i}" data-k="compartimento"><option value="">Seleccionar…</option>${compartments.map(o=>`<option ${m.compartimento===o?'selected':''}>${e(o)}</option>`).join('')}</select></td><td><input aria-label="N° muestra ${i+1}" data-i="${i}" data-k="numero" value="${e(m.numero)}"></td><td><input aria-label="Fecha toma ${i+1}" type="date" data-i="${i}" data-k="fecha" value="${e(m.fecha)}"></td><td><input aria-label="Horas aceite ${i+1}" type="number" min="0" step="any" data-i="${i}" data-k="horas" value="${e(m.horas)}"></td><td><input class="mat-desc" aria-label="Resultado ${i+1}" data-i="${i}" data-k="resultado" value="${e(m.resultado)}"></td><td><button type="button" data-sdel="${i}" aria-label="Eliminar muestra ${i+1}">×</button></td></tr>`).join('')}
+$('muestrasAceite').addEventListener('change',()=>{if($('muestrasAceite').value==='SI'&&!samples.length)samples.push(blankSample());renderSamples();dirty=true});
+$('addSample').onclick=()=>{samples.push(blankSample());renderSamples();dirty=true};
+$('sampleRows').addEventListener('input',ev=>{let t=ev.target;if(t.dataset.k&&samples[t.dataset.i]){samples[t.dataset.i][t.dataset.k]=t.value;dirty=true}});
+$('sampleRows').addEventListener('click',ev=>{let b=ev.target.closest('button[data-sdel]');if(b){samples.splice(Number(b.dataset.sdel),1);renderSamples();dirty=true}});
+function blankMaterial(){return {parte:'',descripcion:'',cantidad:'',unidad:'UN',pm:'',estado:'SOLICITADO'}}
+function renderMaterials(){let opts=['SOLICITADO','EN COMPRA','RECIBIDO','PENDIENTE','CANCELADO'];$('materials').innerHTML=materials.map((m,i)=>`<tr><td><input aria-label="N° parte ${i+1}" data-i="${i}" data-k="parte" value="${e(m.parte)}"></td><td><input class="mat-desc" aria-label="Descripción ${i+1}" data-i="${i}" data-k="descripcion" value="${e(m.descripcion)}"></td><td><input class="narrow" type="number" min="0" step="any" aria-label="Cantidad ${i+1}" data-i="${i}" data-k="cantidad" value="${e(m.cantidad)}"></td><td><input aria-label="Unidad ${i+1}" data-i="${i}" data-k="unidad" value="${e(m.unidad)}"></td><td><input aria-label="PM ${i+1}" data-i="${i}" data-k="pm" value="${e(m.pm)}"></td><td><select aria-label="Estado material ${i+1}" data-i="${i}" data-k="estado">${opts.map(o=>`<option ${o===m.estado?'selected':''}>${o}</option>`).join('')}</select></td><td><button type="button" data-del="${i}" aria-label="Eliminar ítem ${i+1}">×</button></td></tr>`).join('');}
+$('materials').addEventListener('input',ev=>{let t=ev.target;if(t.dataset.k){materials[Number(t.dataset.i)][t.dataset.k]=t.value;dirty=true}});$('materials').addEventListener('click',ev=>{let b=ev.target.closest('button[data-del]');if(b){materials.splice(+b.dataset.del,1);renderMaterials();dirty=true}});$('addMaterial').onclick=()=>{materials.push(blankMaterial());renderMaterials();dirty=true};
+function validImage(s){return typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)}
+function renderPhotos(){$('photos').innerHTML=photos.length?photos.map((p,i)=>`<div class="photo"><img src="${validImage(p.src)?p.src:''}" alt="Evidencia ${i+1}"><label for="cap${i}">Fotografía ${i+1}</label><textarea id="cap${i}" data-p="${i}" placeholder="Descripción, ubicación y hallazgo…">${e(p.caption)}</textarea><button type="button" data-remove="${i}">Eliminar fotografía</button></div>`).join(''):'<div class="empty">No se han agregado fotografías.</div>'}
+$('photos').addEventListener('input',ev=>{if(ev.target.dataset.p!==undefined){photos[+ev.target.dataset.p].caption=ev.target.value;dirty=true}});$('photos').addEventListener('click',ev=>{let b=ev.target.closest('button[data-remove]');if(b){photos.splice(+b.dataset.remove,1);renderPhotos();dirty=true}});
+async function optimize(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(url)}}
+$('photoFile').onchange=async ev=>{busyPhotos=true;const selected=[...ev.target.files];let failed=0;status('Procesando fotografías…');for(const f of selected){try{photos.push({src:await optimize(f),caption:'',name:f.name});dirty=true}catch{failed++}}renderPhotos();ev.target.value='';busyPhotos=false;status(failed?`${selected.length-failed} fotografías agregadas; ${failed} no se pudieron leer. Prueba JPG o PNG.`:`${selected.length} fotografías agregadas.`,!!failed)};
+function nextFolio(){const year=dateNow().slice(0,4);let max=0;for(const h of history){const m=String(h.folio||'').match(new RegExp('^IF-'+year+'-(\\d+)$'));if(m)max=Math.max(max,+m[1])}return 'IF-'+year+'-'+String(max+1).padStart(4,'0')}
+function capture(){const d={id:currentId};fields.forEach(k=>d[k]=$(k).value.trim());Object.assign(d,choice);d.samples=d.muestrasAceite==='SI'?samples.filter(m=>Object.values(m).some(Boolean)).map(m=>({...m})):[];d.materials=materials.filter(m=>m.parte||m.descripcion||m.cantidad||m.pm).map(m=>({...m}));d.photos=photos.map(p=>({...p}));d.updated=new Date().toISOString();return d}
+function load(d){currentId=typeof d.id==='string'?d.id:uid();fields.forEach(k=>$(k).value=typeof d[k]==='string'?d[k]:'');samples=Array.isArray(d.samples)?d.samples.map(m=>Object.fromEntries(Object.keys(blankSample()).map(k=>[k,String(m?.[k]??'')]))):[];if($('muestrasAceite').value==='SI'&&!samples.length)samples.push(blankSample());renderSamples();if($('contrato').value)updateInternal();else $('internalHint').textContent=d.interno?'Número histórico: selecciona contrato para recalcular.':'Selecciona el contrato.';selectChoice('motivo',Object.hasOwn(motives,d.motivo)?d.motivo:'');selectChoice('criticidad',levels.includes(d.criticidad)?d.criticidad:'');materials=Array.isArray(d.materials)?d.materials.map(m=>Object.fromEntries(Object.keys(blankMaterial()).map(k=>[k,String(m?.[k]??'')]))):[];photos=Array.isArray(d.photos)?d.photos.filter(p=>validImage(p?.src)).map(p=>({src:p.src,caption:String(p.caption??''),name:String(p.name??'')})):[];renderMaterials();renderPhotos();$('assetMsg').textContent=$('activo').value?'Datos del informe cargado (captura histórica).':'Selecciona el ID ACTIVO para completar los datos.';dirty=false;showView(false)}
+function newReport(){load({id:uid(),folio:nextFolio(),fechaInforme:dateNow(),materials:[blankMaterial()]});status('Nuevo informe listo para completar.')}
+function check(){if(busyPhotos){status('Aún se están procesando fotografías.',true);return false}if($('horometro').valueAsNumber<0||$('kilometraje').valueAsNumber<0){status('El horómetro y kilometraje deben ser no negativos.',true);showView(false);return false}if($('muestrasAceite').value==='SI'&&(!samples.length||samples.some(m=>!m.compartimento||Number(m.horas)<0))){status('Indica el compartimento de cada muestra y verifica las horas de aceite.',true);showView(false);return false}if(!$('contrato').value||!$('interno').value){status('Selecciona el contrato y verifica la PPU / número interno.',true);showView(false);return false}if(!$('folio').value.trim()||!byCode.has(norm($('activo').value))){status('Completa el correlativo y selecciona un ID ACTIVO válido.',true);showView(false);return false}return true}
+function confirmDiscard(){return !dirty||confirm('Hay cambios sin guardar. ¿Continuar sin guardarlos?')}
+$('new').onclick=()=>{if(!busyPhotos&&confirmDiscard())newReport()};
+$('save').onclick=()=>{if(!check())return;const d=capture();if(history.some(h=>h.id!==d.id&&String(h.folio).toUpperCase()===d.folio.toUpperCase())){status('El correlativo ya existe en otro informe. Modifícalo antes de guardar.',true);return}const next=[...history.filter(h=>h.id!==d.id),d];try{localStorage.setItem(storeKey,JSON.stringify(next));storageOK=true;history=next;dirty=false;status('Informe guardado en el historial de este navegador.');renderHistory()}catch{status('No fue posible guardar en almacenamiento local (permiso o espacio). Descarga el respaldo editable JSON para conservar todos los datos y fotografías.',true)}};
+function showView(hist){$('formView').hidden=hist;$('historyView').hidden=!hist;$('tabForm').setAttribute('aria-selected',String(!hist));$('tabHistory').setAttribute('aria-selected',String(hist));if(hist)renderHistory()}
+$('tabForm').onclick=()=>showView(false);$('tabHistory').onclick=()=>showView(true);
+function filtered(){let q=$('searchHistory').value.toLowerCase().trim(),m=$('filterMotivo').value,c=$('filterCrit').value,g=$('filterEstado').value,s=$('filterEquipo').value;return history.filter(d=>(!m||d.motivo===m)&&(!c||d.criticidad===c)&&(!g||d.gestion===g)&&(!s||d.estadoEquipo===s)&&(!q||[d.folio,d.activo,d.faena,d.contrato,d.interno,d.ot,d.bl,d.pm,d.titulo].join(' ').toLowerCase().includes(q))).sort((a,b)=>String(b.fechaInforme).localeCompare(String(a.fechaInforme))||String(b.updated).localeCompare(String(a.updated)))}
+function renderHistory(){const f=filtered();$('count').textContent='('+history.length+')';$('historyRows').innerHTML=f.length?f.map(d=>`<tr><td>${e(d.folio)}</td><td>${e(d.fechaInforme)}</td><td>${e(d.activo)}</td><td>${e(d.faena)}</td><td>${e(d.motivo)}</td><td><span class="pill ${levels.includes(d.criticidad)?d.criticidad:''}">${e(d.criticidad||'—')}</span></td><td>${e(d.gestion)}</td><td><div class="rowactions"><button data-open="${e(d.id)}">Abrir</button><button data-delete="${e(d.id)}">Eliminar</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">No hay informes que coincidan.</td></tr>';$('historyNote').textContent=`${f.length} de ${history.length} informes. Almacenamiento local del navegador; no compartido con otros usuarios.`}
+['searchHistory','filterMotivo','filterCrit','filterEstado','filterEquipo'].forEach(k=>$(k).addEventListener('input',renderHistory));$('historyRows').onclick=ev=>{let b=ev.target.closest('button');if(!b||busyPhotos)return;if(b.dataset.open&&confirmDiscard()){let d=history.find(h=>h.id===b.dataset.open);if(d){load(d);status('Informe abierto: '+d.folio)}}else if(b.dataset.delete&&confirm('¿Eliminar este informe del historial local?')){let next=history.filter(h=>h.id!==b.dataset.delete);try{localStorage.setItem(storeKey,JSON.stringify(next));history=next;renderHistory();status('Informe eliminado del historial.')}catch{status('No se pudo actualizar el historial.',true)}}};
+function downloadFile(content,name,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+const fname=d=>String(d.folio||'THM_informe').replace(/[^\p{L}\p{N}_-]+/gu,'_')+'_'+String(d.activo||'activo').replace(/[^\p{L}\p{N}_-]+/gu,'_');
+$('backup').onclick=()=>{if(busyPhotos)return;let d=capture();downloadFile(JSON.stringify({format:'THM-IF',version:3,report:d},null,2),fname(d)+'_editable.json','application/json');status('Respaldo editable generado, incluyendo fotografías.')};
+$('import').onclick=()=>{$('importFile').click()};$('importFile').onchange=async ev=>{let f=ev.target.files[0];ev.target.value='';if(!f||busyPhotos||!confirmDiscard())return;try{const obj=JSON.parse(await f.text());if(obj.format!=='THM-IF'||!obj.report||typeof obj.report!=='object')throw Error('Formato inválido');load(obj.report);dirty=true;status('Respaldo abierto. Guarda en historial para incorporarlo.')}catch{status('No se pudo abrir el respaldo. Usa un archivo JSON exportado por este formato.',true)}};
+function fmtDate(v){return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('-'):v||''}
+function rfield(label,value,raw=false){return `<div class="rfield"><b>${e(label)}</b>${raw?value:e(value||'—')}</div>`}
+function rtext(label,value){return `<div class="rsub">${e(label)}</div><div class="rtext">${e(value||'—')}</div>`}
+function sampleReport(d){return d.muestrasAceite==='SI'?`<div class="rsub">Registro de muestras de aceite</div>${(d.samples||[]).length?`<table class="rtable"><thead><tr><th>Compartimento</th><th>N° muestra</th><th>Fecha</th><th>Horas aceite</th><th>Resultado / observación</th></tr></thead><tbody>${d.samples.map(m=>`<tr>${[m.compartimento,m.numero,fmtDate(m.fecha),m.horas,m.resultado].map(v=>`<td>${e(v||'—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>Sin muestras detalladas.</p>'}`:''}
+function report(d){const crit=levels.includes(d.criticidad)?`<span class="rcrit ${d.criticidad}">${e(d.criticidad)}</span>`:'—';let grid=[['ID ACTIVO',d.activo],['Tipo de equipo',d.tipo],['PPU',d.ppu],['Marca',d.marca],['Modelo',d.modelo],['Serie / chasis',d.serie],['Proveedor',d.proveedor],['Faena / contrato',d.faena],['Contrato',d.contrato],['CC',d.cc],['N° interno faena',d.interno],['Horómetro (h)',d.horometro],['Kilometraje (km)',d.kilometraje],['Muestras de aceite',({SI:'Sí',NO:'No',NA:'No aplica'})[d.muestrasAceite]],['Fecha de informe',fmtDate(d.fechaInforme)],['Fecha de falla',fmtDate(d.fechaFalla)],['Elaborado por',d.elaborado],['Responsable',d.responsable],['Motivo de informe',d.motivo?d.motivo+' · '+(motives[d.motivo]||''):'' ],['Estado del equipo',d.estadoEquipo]].map(x=>rfield(...x)).join('')+rfield('Criticidad',crit,true);return `<article class="report"><div class="rhead"><img src="${LOGO}" alt="THM Grupo EMIN"><div><h1>INFORME TÉCNICO DE FALLA</h1><p>Maquinarias THM S.A. · Oficina Técnica y Monitoreo de Condiciones</p></div><div class="rmeta"><b>${e(d.folio)}</b></div></div><section class="rsection"><h2>01 · IDENTIFICACIÓN DEL ACTIVO Y DEL INFORME</h2><div class="rgrid">${grid}</div>${sampleReport(d)}</section><section class="rsection"><h2>02 · DESCRIPCIÓN Y DIAGNÓSTICO TÉCNICO</h2><div class="rgrid">${rfield('Título / falla principal',d.titulo)}${rfield('Sistema afectado',d.sistema)}</div>${rtext('Descripción de la falla',d.descripcion)}${rtext('Diagnóstico, pruebas y mediciones',d.diagnostico)}${rtext('Análisis de causa',d.causa)}${rtext('Acciones ejecutadas',d.acciones)}${rtext('Recomendaciones y plan de acción',d.recomendaciones)}</section><section class="rsection"><h2>03 · GESTIÓN DE OT, BL Y PM</h2><div class="rgrid">${rfield('OT',d.ot)}${rfield('BL',d.bl)}${rfield('PM',d.pm)}${rfield('Estado de gestión',d.gestion)}${rfield('Fecha compromiso',fmtDate(d.compromiso))}${rfield('Fecha cierre',fmtDate(d.cierre))}</div>${rtext('Observaciones de gestión / cierre técnico',d.observaciones)}</section><section class="rsection"><h2>04 · SOLICITUD DE MATERIALES, REPUESTOS Y SERVICIOS</h2>${d.materials.length?`<table class="rtable"><thead><tr><th>N° parte</th><th>Descripción</th><th>Cant.</th><th>Unidad</th><th>PM</th><th>Estado</th></tr></thead><tbody>${d.materials.map(m=>`<tr>${['parte','descripcion','cantidad','unidad','pm','estado'].map(k=>`<td>${e(m[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>Sin ítems registrados.</p>'}</section><section class="rsection"><h2>05 · EVIDENCIA FOTOGRÁFICA</h2>${d.photos.length?`<div class="rphotos">${d.photos.filter(p=>validImage(p.src)).map((p,i)=>`<figure class="rphoto"><img src="${p.src}" alt="Fotografía ${i+1}"><figcaption><b>Fotografía ${i+1}.</b> ${e(p.caption||'Sin descripción')}</figcaption></figure>`).join('')}</div>`:'<p>Sin evidencia fotográfica adjunta.</p>'}</section><div class="rfoot">Maquinarias THM S.A. · ${e(d.folio)}</div></article>`}
+$('download').onclick=()=>{if(!check())return;const d=capture();const html='<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+e(d.folio)+'</title><style>'+$('reportStyles').textContent+'body{margin:0;background:#edf2f6}.no-print{max-width:1000px;margin:12px auto;padding:0 22px}.no-print button{background:#003b70;color:white;padding:10px 16px;border:0;border-radius:6px;cursor:pointer}</style></head><body><div class="no-print"><button onclick="window.print()">Imprimir / Guardar PDF</button></div>'+report(d)+'</body></html>';downloadFile(html,fname(d)+'.html','text/html;charset=utf-8');status('Informe HTML generado, con fotografías incorporadas.')};
+$('pdf').onclick=async()=>{if(!check())return;$('printArea').innerHTML=report(capture());await Promise.all([...$('printArea').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print()};
+$('csv').onclick=()=>{const cols=['folio','fechaInforme','fechaFalla','activo','tipo','marca','modelo','serie','proveedor','ppu','faena','contrato','cc','interno','horometro','kilometraje','muestrasAceite','samples','elaborado','responsable','motivo','criticidad','estadoEquipo','titulo','ot','bl','pm','gestion','compromiso','cierre'];const csvCell=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};downloadFile('\ufeff'+[cols.map(csvCell).join(';'),...filtered().map(d=>cols.map(k=>csvCell(k==='samples'?JSON.stringify(d.samples||[]):d[k])).join(';'))].join('\r\n'),'THM_Registro_Fallas.csv','text/csv;charset=utf-8');status('Registro filtrado descargado.')};
+let qrReady=false;
+function clearQR(){qrReady=false;$('downloadQR').disabled=true;$('qrOutput').hidden=true;$('qrStatus').textContent=''}
+function makeQR(){clearQR();try{const u=new URL($('qrUrl').value.trim());if(!['https:','http:'].includes(u.protocol)||u.username||u.password||['localhost','127.0.0.1','0.0.0.0','[::1]'].includes(u.hostname))throw Error('URL web inválida');const address=u.href;const qr=new THM_QR.QRCode(-1,THM_QR.level.M);qr.addData(address);qr.make();const n=qr.getModuleCount(),scale=Math.max(4,Math.floor(420/(n+8))),canvas=$('qrCanvas');canvas.width=canvas.height=(n+8)*scale;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#000';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+4)*scale,(r+4)*scale,scale,scale);$('qrLink').href=address;$('qrLink').textContent=address;$('qrOutput').hidden=false;$('downloadQR').disabled=false;qrReady=true;$('qrStatus').textContent='QR generado localmente. Comprueba el acceso desde otro dispositivo.'}catch(err){$('qrStatus').textContent='Introduce una URL HTTP(S) válida, accesible desde otros equipos. El archivo local no se puede compartir por QR.'}}
+$('qrUrl').addEventListener('input',clearQR);$('makeQR').onclick=makeQR;$('downloadQR').onclick=()=>{if(!qrReady)return;$('qrCanvas').toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='THM_QR_Acceso_Informe_Falla.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')};
+if(['http:','https:'].includes(location.protocol)&&!['localhost','127.0.0.1','0.0.0.0','[::1]'].includes(location.hostname)){$('qrUrl').value=location.href.split('#')[0];makeQR()}
+window.addEventListener('beforeunload' ,ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}});newReport();renderHistory();if(!storageOK)status('El almacenamiento local no está disponible. Utiliza respaldos JSON.',true);
+</script></body></html>
